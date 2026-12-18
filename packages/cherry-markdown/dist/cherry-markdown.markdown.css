@@ -1,10 +1,7 @@
-@charset "UTF-8";
 .cherry-markdown {
   word-break: break-all;
   color: var(--md-paragraph-color);
   background-color: var(--base-previewer-bg);
-  /* Inline code */
-  /* 数学表达式展示 */
 }
 .cherry-markdown h1,
 .cherry-markdown h2,
@@ -196,6 +193,114 @@
   overflow-x: auto;
   margin: var(--spacing-lg) 0;
 }
+.cherry-markdown figure[data-type=mermaid] {
+  overflow: hidden;
+  width: fit-content;
+  max-width: 100%;
+}
+.cherry-markdown figure[data-type=mermaid] svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+.cherry-markdown figure[data-type=mermaid][style*=width] svg {
+  width: 100% !important;
+  height: 100% !important;
+}
+.cherry-markdown figure[data-type=mermaid].cherry-mermaid-align-center {
+  margin-left: auto;
+  margin-right: auto;
+}
+.cherry-markdown figure[data-type=mermaid].cherry-mermaid-align-right {
+  margin-left: auto;
+  margin-right: 0;
+}
+.cherry-markdown figure[data-type=mermaid].cherry-mermaid-align-left {
+  margin-left: 0;
+  margin-right: auto;
+}
+.cherry-markdown figure[data-type=mermaid].cherry-mermaid-align-float-left {
+  float: left;
+  margin-left: 0;
+  margin-right: var(--spacing-lg);
+}
+.cherry-markdown figure[data-type=mermaid].cherry-mermaid-align-float-right {
+  float: right;
+  margin-left: var(--spacing-lg);
+  margin-right: 0;
+}
+.cherry-markdown figure[data-type=mermaid] .cherry-mermaid-source-toolbar {
+  height: 45px;
+  line-height: 45px;
+  position: relative;
+  background-color: transparent;
+  backdrop-filter: brightness(0.96);
+  border-radius: 4px 4px 0 0;
+}
+.cherry-markdown figure[data-type=mermaid] .cherry-mermaid-source-toolbar-switch {
+  position: absolute;
+  left: 10px;
+  margin-top: 5px;
+  width: 127px;
+  height: 35px;
+  line-height: 35px;
+  background-color: var(--mermaid-toolbar-switch-bg);
+  border-radius: 8px;
+}
+.cherry-markdown figure[data-type=mermaid] .cherry-mermaid-source-toolbar-tab {
+  position: absolute;
+  text-align: center;
+  height: 30px;
+  line-height: 30px;
+  width: 60px;
+  box-sizing: border-box;
+  top: 2px;
+  z-index: 2;
+  background-color: transparent;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--mermaid-toolbar-tab-color);
+  user-select: none;
+  white-space: nowrap;
+}
+.cherry-markdown figure[data-type=mermaid] .cherry-mermaid-source-toolbar-tab:first-child {
+  left: 2px;
+}
+.cherry-markdown figure[data-type=mermaid] .cherry-mermaid-source-toolbar-tab:nth-child(2) {
+  left: 65px;
+}
+.cherry-markdown figure[data-type=mermaid] .cherry-mermaid-source-toolbar-tab.active {
+  color: var(--mermaid-toolbar-tab-active-color);
+}
+.cherry-markdown figure[data-type=mermaid] .cherry-mermaid-source-toolbar-slider {
+  position: absolute;
+  border-radius: 8px;
+  background-color: var(--mermaid-toolbar-slider-bg);
+  height: 30px;
+  left: 2px;
+  top: 2px;
+  width: 60px;
+  z-index: 1;
+  transition: left 0.3s;
+}
+.cherry-markdown figure[data-type=mermaid] .cherry-mermaid-source-toolbar-panel {
+  display: none;
+  width: 100%;
+}
+.cherry-markdown figure[data-type=mermaid] .cherry-mermaid-source-toolbar-panel.active {
+  display: block;
+}
+.cherry-markdown figure[data-type=mermaid] .cherry-mermaid-source-toolbar-panel[data-mode=source] [data-type=codeBlock] {
+  margin: 0;
+  border-radius: 0;
+}
+.cherry-markdown figure[data-type=mermaid]:has(.cherry-mermaid-source-toolbar) {
+  width: auto;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--mermaid-container-border);
+  border-radius: 4px;
+}
 .cherry-markdown p,
 .cherry-markdown pre,
 .cherry-markdown blockquote,
@@ -253,6 +358,9 @@
 }
 .cherry-markdown div[data-type=codeBlock] > pre code[class*=language-] .code-line:last-child {
   margin-bottom: 0;
+}
+.cherry-markdown {
+  /* Inline code */
 }
 .cherry-markdown :not(pre) > code {
   padding: 0.1em;
@@ -374,25 +482,99 @@
 .cherry-markdown .check-list-item .ch-icon {
   margin: 0 6px 0 -20px;
 }
+.cherry-markdown {
+  /* 正文内的脚注角标 [1] [2] ... */
+}
+.cherry-markdown sup.cherry-footnote-number a.footnote {
+  display: inline-block;
+  padding: 0 3px;
+  margin: 0 1px;
+  font-size: 0.75em;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--md-link-color);
+  text-decoration: none;
+  border-radius: 3px;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.cherry-markdown sup.cherry-footnote-number a.footnote:hover, .cherry-markdown sup.cherry-footnote-number a.footnote:focus-visible {
+  background-color: var(--md-inline-code-bg);
+  text-decoration: none;
+  outline: none;
+}
+.cherry-markdown {
+  /* 页面底部脚注区 */
+}
 .cherry-markdown .footnote:not(a) {
-  padding-top: 20px;
+  margin-top: 1em;
+  padding-top: 1.25em;
   border-top: 1px solid var(--md-hr-border);
-  margin-top: 50px;
+  font-size: 0.9em;
+  /* Chrome 86+：用次级文字色弱化正文，避免 color-mix / 容器 opacity 影响链接对比度 */
+  color: var(--base-sub-font-color);
 }
 .cherry-markdown .footnote:not(a) .footnote-title {
-  font-size: 20px;
-  margin-top: -38px;
-  background-color: var(--md-inline-code-bg);
-  width: 60px;
-  margin-bottom: var(--spacing-lg);
+  display: block;
+  width: auto;
+  margin: 0 0 1em 0;
+  padding: 0;
+  background: transparent;
+  font-size: 1em;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--md-paragraph-color);
+  text-transform: none;
+}
+.cherry-markdown .footnote:not(a) .footnote-title::before {
+  content: "";
+  display: inline-block;
+  width: 3px;
+  height: 0.9em;
+  margin-right: 8px;
+  vertical-align: -1px;
+  background-color: var(--md-link-color);
+  border-radius: 2px;
 }
 .cherry-markdown .footnote:not(a) .one-footnote {
-  color: var(--md-paragraph-color);
-  margin-bottom: var(--spacing-lg);
-  border-bottom: 1px dotted var(--md-hr-border);
+  position: relative;
+  margin: 0;
+  padding: 0.55em 0 0.55em 0.25em;
+  border-bottom: none;
+  line-height: 1.65;
+  color: inherit;
+  word-break: break-word;
+}
+.cherry-markdown .footnote:not(a) .one-footnote p,
+.cherry-markdown .footnote:not(a) .one-footnote div,
+.cherry-markdown .footnote:not(a) .one-footnote blockquote,
+.cherry-markdown .footnote:not(a) .one-footnote pre,
+.cherry-markdown .footnote:not(a) .one-footnote table,
+.cherry-markdown .footnote:not(a) .one-footnote ul,
+.cherry-markdown .footnote:not(a) .one-footnote ol {
+  margin: 0;
 }
 .cherry-markdown .footnote:not(a) .one-footnote a.footnote-ref {
-  padding: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.6em;
+  height: 1.6em;
+  padding: 0 0.4em;
+  margin-right: 0.5em;
+  font-size: 0.78em;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--md-link-color);
+  background-color: var(--md-inline-code-bg);
+  border-radius: 10px;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.cherry-markdown .footnote:not(a) .one-footnote a.footnote-ref:hover, .cherry-markdown .footnote:not(a) .one-footnote a.footnote-ref:focus-visible {
+  background-color: var(--md-link-color);
+  color: var(--base-editor-bg);
+  text-decoration: none;
+  outline: none;
 }
 .cherry-markdown .cherry-table-container {
   max-width: 100%;
@@ -408,6 +590,9 @@
   white-space: nowrap;
   background-color: var(--md-inline-code-bg);
 }
+.cherry-markdown {
+  /* 数学表达式展示 */
+}
 .cherry-markdown mjx-assistive-mml {
   position: absolute;
   top: 0;
@@ -415,9 +600,6 @@
   clip: rect(1px, 1px, 1px, 1px);
   padding: 1px 0 0 0;
   border: 0;
-}
-.cherry-markdown.head-num {
-  counter-reset: level1;
 }
 .cherry-markdown.head-num h1 .anchor:before,
 .cherry-markdown.head-num h2 .anchor:before,
@@ -429,6 +611,9 @@
   font-size: inherit;
   vertical-align: inherit;
   padding-right: 10px;
+}
+.cherry-markdown.head-num {
+  counter-reset: level1;
 }
 .cherry-markdown.head-num h1 {
   counter-reset: level2;
@@ -484,8 +669,6 @@ div[data-type=codeBlock] {
    * Based on https://github.com/chriskempson/tomorrow-theme
    * @author Rose Pritchard
    */
-  /* Code blocks */
-  /* Inline code */
 }
 div[data-type=codeBlock] code[class*=language-],
 div[data-type=codeBlock] pre[class*=language-] {
@@ -507,6 +690,9 @@ div[data-type=codeBlock] pre[class*=language-] {
   -ms-hyphens: none;
   hyphens: none;
 }
+div[data-type=codeBlock] {
+  /* Code blocks */
+}
 div[data-type=codeBlock] pre[class*=language-] {
   padding: 1em;
   margin: 0.5em 0;
@@ -515,6 +701,9 @@ div[data-type=codeBlock] pre[class*=language-] {
 div[data-type=codeBlock] :not(pre) > code[class*=language-],
 div[data-type=codeBlock] pre[class*=language-] {
   background: #2d2d2d;
+}
+div[data-type=codeBlock] {
+  /* Inline code */
 }
 div[data-type=codeBlock] :not(pre) > code[class*=language-] {
   padding: 0.1em;
@@ -595,8 +784,6 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
    * Based on dabblet (http://dabblet.com)
    * @author Lea Verou
    */
-  /* Code blocks */
-  /* Inline code */
 }
 [data-code-block-theme=default] div[data-type=codeBlock] code[class*=language-],
 [data-code-block-theme=default] div[data-type=codeBlock] pre[class*=language-] {
@@ -635,6 +822,9 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
     text-shadow: none;
   }
 }
+[data-code-block-theme=default] div[data-type=codeBlock] {
+  /* Code blocks */
+}
 [data-code-block-theme=default] div[data-type=codeBlock] pre[class*=language-] {
   padding: 1em;
   margin: 0.5em 0;
@@ -643,6 +833,9 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
 [data-code-block-theme=default] div[data-type=codeBlock] :not(pre) > code[class*=language-],
 [data-code-block-theme=default] div[data-type=codeBlock] pre[class*=language-] {
   background: #f5f2f0;
+}
+[data-code-block-theme=default] div[data-type=codeBlock] {
+  /* Inline code */
 }
 [data-code-block-theme=default] div[data-type=codeBlock] :not(pre) > code[class*=language-] {
   padding: 0.1em;
@@ -719,8 +912,6 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
    * Based on the slides of the talk “/Reg(exp){2}lained/”
    * @author Lea Verou
    */
-  /* Code blocks */
-  /* Inline code */
 }
 [data-code-block-theme=dark] div[data-type=codeBlock] code[class*=language-],
 [data-code-block-theme=dark] div[data-type=codeBlock] pre[class*=language-] {
@@ -753,6 +944,9 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
 [data-code-block-theme=dark] div[data-type=codeBlock] :not(pre) > code[class*=language-] {
   background: hsl(30, 20%, 25%);
 }
+[data-code-block-theme=dark] div[data-type=codeBlock] {
+  /* Code blocks */
+}
 [data-code-block-theme=dark] div[data-type=codeBlock] pre[class*=language-] {
   padding: 1em;
   margin: 0.5em 0;
@@ -760,6 +954,9 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   border: 0.3em solid hsl(30, 20%, 40%);
   border-radius: 0.5em;
   box-shadow: 1px 1px 0.5em black inset;
+}
+[data-code-block-theme=dark] div[data-type=codeBlock] {
+  /* Inline code */
 }
 [data-code-block-theme=dark] div[data-type=codeBlock] :not(pre) > code[class*=language-] {
   padding: 0.15em 0.2em 0.05em;
@@ -855,44 +1052,6 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
    * --syntax-gutter-background-color-selected: hsl(220, 13%, 26%);
    * --syntax-cursor-line: hsla(220, 100%, 80%, 0.04);
    */
-  /* Selection */
-  /* Code blocks */
-  /* Inline code */
-  /* Print */
-  /* HTML overrides */
-  /* CSS overrides */
-  /* JS overrides */
-  /* JSON overrides */
-  /* MD overrides */
-  /* General */
-  /* Plugin overrides */
-  /* Selectors should have higher specificity than those in the plugins' default stylesheets */
-  /* Show Invisibles plugin overrides */
-  /* Toolbar plugin overrides */
-  /* Space out all buttons and move them away from the right edge of the code block */
-  /* Styling the buttons */
-  /* Line Highlight plugin overrides */
-  /* The highlighted line itself */
-  /* Default line numbers in Line Highlight plugin */
-  /* Hovering over a linkable line number (in the gutter area) */
-  /* Requires Line Numbers plugin as well */
-  /* Line Numbers and Command Line plugins overrides */
-  /* Line separating gutter from coding area */
-  /* Stuff in the gutter */
-  /* Match Braces plugin overrides */
-  /* Note: Outline colour is inherited from the braces */
-  /* Diff Highlight plugin overrides */
-  /* Taken from https://github.com/atom/github/blob/master/styles/variables.less */
-  /* Previewers plugin overrides */
-  /* Based on https://github.com/atom-community/atom-ide-datatip/blob/master/styles/atom-ide-datatips.less and https://github.com/atom/atom/blob/master/packages/one-dark-ui */
-  /* Border around popup */
-  /* Angle and time should remain as circles and are hence not included */
-  /* Triangles pointing to the code */
-  /* Background colour within the popup */
-  /* For angle, this is the positive area (eg. 90deg will display one quadrant in this colour) */
-  /* For time, this is the alternate colour */
-  /* Stroke colours of the handle, direction point, and vector itself */
-  /* Fill colour of the handle */
 }
 [data-code-block-theme=one-dark] div[data-type=codeBlock] code[class*=language-],
 [data-code-block-theme=one-dark] div[data-type=codeBlock] pre[class*=language-] {
@@ -914,6 +1073,9 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   -ms-hyphens: none;
   hyphens: none;
 }
+[data-code-block-theme=one-dark] div[data-type=codeBlock] {
+  /* Selection */
+}
 [data-code-block-theme=one-dark] div[data-type=codeBlock] code[class*=language-]::-moz-selection,
 [data-code-block-theme=one-dark] div[data-type=codeBlock] code[class*=language-] *::-moz-selection,
 [data-code-block-theme=one-dark] div[data-type=codeBlock] pre[class*=language-] *::-moz-selection {
@@ -928,16 +1090,25 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   color: inherit;
   text-shadow: none;
 }
+[data-code-block-theme=one-dark] div[data-type=codeBlock] {
+  /* Code blocks */
+}
 [data-code-block-theme=one-dark] div[data-type=codeBlock] pre[class*=language-] {
   padding: 1em;
   margin: 0.5em 0;
   overflow: auto;
   border-radius: 0.3em;
 }
+[data-code-block-theme=one-dark] div[data-type=codeBlock] {
+  /* Inline code */
+}
 [data-code-block-theme=one-dark] div[data-type=codeBlock] :not(pre) > code[class*=language-] {
   padding: 0.2em 0.3em;
   border-radius: 0.3em;
   white-space: normal;
+}
+[data-code-block-theme=one-dark] div[data-type=codeBlock] {
+  /* Print */
 }
 @media print {
   [data-code-block-theme=one-dark] div[data-type=codeBlock] code[class*=language-],
@@ -991,9 +1162,15 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .token.url {
   color: hsl(187, 47%, 55%);
 }
+[data-code-block-theme=one-dark] div[data-type=codeBlock] {
+  /* HTML overrides */
+}
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .token.attr-value > .token.punctuation.attr-equals,
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .token.special-attr > .token.attr-value > .token.value.css {
   color: hsl(220, 14%, 71%);
+}
+[data-code-block-theme=one-dark] div[data-type=codeBlock] {
+  /* CSS overrides */
 }
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .language-css .token.selector {
   color: hsl(355, 65%, 65%);
@@ -1012,17 +1189,26 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .language-css .token.atrule .token.rule {
   color: hsl(286, 60%, 67%);
 }
+[data-code-block-theme=one-dark] div[data-type=codeBlock] {
+  /* JS overrides */
+}
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .language-javascript .token.operator {
   color: hsl(286, 60%, 67%);
 }
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .language-javascript .token.template-string > .token.interpolation > .token.interpolation-punctuation.punctuation {
   color: hsl(5, 48%, 51%);
 }
+[data-code-block-theme=one-dark] div[data-type=codeBlock] {
+  /* JSON overrides */
+}
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .language-json .token.operator {
   color: hsl(220, 14%, 71%);
 }
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .language-json .token.null.keyword {
   color: hsl(29, 54%, 61%);
+}
+[data-code-block-theme=one-dark] div[data-type=codeBlock] {
+  /* MD overrides */
 }
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .language-markdown .token.url,
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .language-markdown .token.url > .token.operator,
@@ -1056,6 +1242,9 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .language-markdown .token.title.important > .token.punctuation {
   color: hsl(355, 65%, 65%);
 }
+[data-code-block-theme=one-dark] div[data-type=codeBlock] {
+  /* General */
+}
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .token.bold {
   font-weight: bold;
 }
@@ -1069,6 +1258,11 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .token.namespace {
   opacity: 0.8;
 }
+[data-code-block-theme=one-dark] div[data-type=codeBlock] {
+  /* Plugin overrides */
+  /* Selectors should have higher specificity than those in the plugins' default stylesheets */
+  /* Show Invisibles plugin overrides */
+}
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .token.token.tab:not(:empty):before,
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .token.token.cr:before,
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .token.token.lf:before,
@@ -1076,8 +1270,15 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   color: hsla(220, 14%, 71%, 0.15);
   text-shadow: none;
 }
+[data-code-block-theme=one-dark] div[data-type=codeBlock] {
+  /* Toolbar plugin overrides */
+  /* Space out all buttons and move them away from the right edge of the code block */
+}
 [data-code-block-theme=one-dark] div[data-type=codeBlock] div.code-toolbar > .toolbar.toolbar > .toolbar-item {
   margin-right: 0.4em;
+}
+[data-code-block-theme=one-dark] div[data-type=codeBlock] {
+  /* Styling the buttons */
 }
 [data-code-block-theme=one-dark] div[data-type=codeBlock] div.code-toolbar > .toolbar.toolbar > .toolbar-item > button,
 [data-code-block-theme=one-dark] div[data-type=codeBlock] div.code-toolbar > .toolbar.toolbar > .toolbar-item > a,
@@ -1096,8 +1297,15 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   background: hsl(220, 13%, 28%);
   color: hsl(220, 14%, 71%);
 }
+[data-code-block-theme=one-dark] div[data-type=codeBlock] {
+  /* Line Highlight plugin overrides */
+  /* The highlighted line itself */
+}
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .line-highlight.line-highlight {
   background: hsla(220, 100%, 80%, 0.04);
+}
+[data-code-block-theme=one-dark] div[data-type=codeBlock] {
+  /* Default line numbers in Line Highlight plugin */
 }
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .line-highlight.line-highlight:before,
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .line-highlight.line-highlight[data-end]:after {
@@ -1107,16 +1315,31 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   border-radius: 0.3em;
   box-shadow: 0 2px 0 0 rgba(0, 0, 0, 0.2); /* same as Toolbar plugin default */
 }
+[data-code-block-theme=one-dark] div[data-type=codeBlock] {
+  /* Hovering over a linkable line number (in the gutter area) */
+  /* Requires Line Numbers plugin as well */
+}
 [data-code-block-theme=one-dark] div[data-type=codeBlock] pre[id].linkable-line-numbers.linkable-line-numbers span.line-numbers-rows > span:hover:before {
   background-color: hsla(220, 100%, 80%, 0.04);
+}
+[data-code-block-theme=one-dark] div[data-type=codeBlock] {
+  /* Line Numbers and Command Line plugins overrides */
+  /* Line separating gutter from coding area */
 }
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .line-numbers.line-numbers .line-numbers-rows,
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .command-line .command-line-prompt {
   border-right-color: hsla(220, 14%, 71%, 0.15);
 }
+[data-code-block-theme=one-dark] div[data-type=codeBlock] {
+  /* Stuff in the gutter */
+}
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .line-numbers .line-numbers-rows > span:before,
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .command-line .command-line-prompt > span:before {
   color: hsl(220, 14%, 45%);
+}
+[data-code-block-theme=one-dark] div[data-type=codeBlock] {
+  /* Match Braces plugin overrides */
+  /* Note: Outline colour is inherited from the braces */
 }
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .rainbow-braces .token.token.punctuation.brace-level-1,
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .rainbow-braces .token.token.punctuation.brace-level-5,
@@ -1137,6 +1360,10 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .rainbow-braces .token.token.punctuation.brace-level-8,
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .rainbow-braces .token.token.punctuation.brace-level-12 {
   color: hsl(286, 60%, 67%);
+}
+[data-code-block-theme=one-dark] div[data-type=codeBlock] {
+  /* Diff Highlight plugin overrides */
+  /* Taken from https://github.com/atom/github/blob/master/styles/variables.less */
 }
 [data-code-block-theme=one-dark] div[data-type=codeBlock] pre.diff-highlight > code .token.token.deleted:not(.prefix),
 [data-code-block-theme=one-dark] div[data-type=codeBlock] pre > code.diff-highlight .token.token.deleted:not(.prefix) {
@@ -1170,14 +1397,25 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
 [data-code-block-theme=one-dark] div[data-type=codeBlock] pre > code.diff-highlight .token.token.inserted:not(.prefix) *::selection {
   background-color: hsla(135, 73%, 55%, 0.25);
 }
+[data-code-block-theme=one-dark] div[data-type=codeBlock] {
+  /* Previewers plugin overrides */
+  /* Based on https://github.com/atom-community/atom-ide-datatip/blob/master/styles/atom-ide-datatips.less and https://github.com/atom/atom/blob/master/packages/one-dark-ui */
+  /* Border around popup */
+}
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .prism-previewer.prism-previewer:before,
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .prism-previewer-gradient.prism-previewer-gradient div {
   border-color: hsl(224, 13%, 17%);
+}
+[data-code-block-theme=one-dark] div[data-type=codeBlock] {
+  /* Angle and time should remain as circles and are hence not included */
 }
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .prism-previewer-color.prism-previewer-color:before,
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .prism-previewer-gradient.prism-previewer-gradient div,
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .prism-previewer-easing.prism-previewer-easing:before {
   border-radius: 0.3em;
+}
+[data-code-block-theme=one-dark] div[data-type=codeBlock] {
+  /* Triangles pointing to the code */
 }
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .prism-previewer.prism-previewer:after {
   border-top-color: hsl(224, 13%, 17%);
@@ -1185,20 +1423,33 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .prism-previewer-flipped.prism-previewer-flipped.after {
   border-bottom-color: hsl(224, 13%, 17%);
 }
+[data-code-block-theme=one-dark] div[data-type=codeBlock] {
+  /* Background colour within the popup */
+}
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .prism-previewer-angle.prism-previewer-angle:before,
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .prism-previewer-time.prism-previewer-time:before,
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .prism-previewer-easing.prism-previewer-easing {
   background: hsl(219, 13%, 22%);
+}
+[data-code-block-theme=one-dark] div[data-type=codeBlock] {
+  /* For angle, this is the positive area (eg. 90deg will display one quadrant in this colour) */
+  /* For time, this is the alternate colour */
 }
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .prism-previewer-angle.prism-previewer-angle circle,
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .prism-previewer-time.prism-previewer-time circle {
   stroke: hsl(220, 14%, 71%);
   stroke-opacity: 1;
 }
+[data-code-block-theme=one-dark] div[data-type=codeBlock] {
+  /* Stroke colours of the handle, direction point, and vector itself */
+}
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .prism-previewer-easing.prism-previewer-easing circle,
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .prism-previewer-easing.prism-previewer-easing path,
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .prism-previewer-easing.prism-previewer-easing line {
   stroke: hsl(220, 14%, 71%);
+}
+[data-code-block-theme=one-dark] div[data-type=codeBlock] {
+  /* Fill colour of the handle */
 }
 [data-code-block-theme=one-dark] div[data-type=codeBlock] .prism-previewer-easing.prism-previewer-easing circle {
   fill: transparent;
@@ -1232,43 +1483,6 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
    * --syntax-gutter-background-color-selected: hsl(230, 1%, 90%);
    * --syntax-cursor-line: hsla(230, 8%, 24%, 0.05);
    */
-  /* Selection */
-  /* Code blocks */
-  /* Inline code */
-  /* HTML overrides */
-  /* CSS overrides */
-  /* JS overrides */
-  /* JSON overrides */
-  /* MD overrides */
-  /* General */
-  /* Plugin overrides */
-  /* Selectors should have higher specificity than those in the plugins' default stylesheets */
-  /* Show Invisibles plugin overrides */
-  /* Toolbar plugin overrides */
-  /* Space out all buttons and move them away from the right edge of the code block */
-  /* Styling the buttons */
-  /* Line Highlight plugin overrides */
-  /* The highlighted line itself */
-  /* Default line numbers in Line Highlight plugin */
-  /* Hovering over a linkable line number (in the gutter area) */
-  /* Requires Line Numbers plugin as well */
-  /* Line Numbers and Command Line plugins overrides */
-  /* Line separating gutter from coding area */
-  /* Stuff in the gutter */
-  /* Match Braces plugin overrides */
-  /* Note: Outline colour is inherited from the braces */
-  /* Diff Highlight plugin overrides */
-  /* Taken from https://github.com/atom/github/blob/master/styles/variables.less */
-  /* Previewers plugin overrides */
-  /* Based on https://github.com/atom-community/atom-ide-datatip/blob/master/styles/atom-ide-datatips.less and https://github.com/atom/atom/blob/master/packages/one-light-ui */
-  /* Border around popup */
-  /* Angle and time should remain as circles and are hence not included */
-  /* Triangles pointing to the code */
-  /* Background colour within the popup */
-  /* For angle, this is the positive area (eg. 90deg will display one quadrant in this colour) */
-  /* For time, this is the alternate colour */
-  /* Stroke colours of the handle, direction point, and vector itself */
-  /* Fill colour of the handle */
 }
 [data-code-block-theme=one-light] div[data-type=codeBlock] code[class*=language-],
 [data-code-block-theme=one-light] div[data-type=codeBlock] pre[class*=language-] {
@@ -1289,6 +1503,9 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   -ms-hyphens: none;
   hyphens: none;
 }
+[data-code-block-theme=one-light] div[data-type=codeBlock] {
+  /* Selection */
+}
 [data-code-block-theme=one-light] div[data-type=codeBlock] code[class*=language-]::-moz-selection,
 [data-code-block-theme=one-light] div[data-type=codeBlock] code[class*=language-] *::-moz-selection,
 [data-code-block-theme=one-light] div[data-type=codeBlock] pre[class*=language-] *::-moz-selection {
@@ -1301,11 +1518,17 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   background: hsl(230, 1%, 90%);
   color: inherit;
 }
+[data-code-block-theme=one-light] div[data-type=codeBlock] {
+  /* Code blocks */
+}
 [data-code-block-theme=one-light] div[data-type=codeBlock] pre[class*=language-] {
   padding: 1em;
   margin: 0.5em 0;
   overflow: auto;
   border-radius: 0.3em;
+}
+[data-code-block-theme=one-light] div[data-type=codeBlock] {
+  /* Inline code */
 }
 [data-code-block-theme=one-light] div[data-type=codeBlock] :not(pre) > code[class*=language-] {
   padding: 0.2em 0.3em;
@@ -1358,9 +1581,15 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
 [data-code-block-theme=one-light] div[data-type=codeBlock] .token.url {
   color: hsl(198, 99%, 37%);
 }
+[data-code-block-theme=one-light] div[data-type=codeBlock] {
+  /* HTML overrides */
+}
 [data-code-block-theme=one-light] div[data-type=codeBlock] .token.attr-value > .token.punctuation.attr-equals,
 [data-code-block-theme=one-light] div[data-type=codeBlock] .token.special-attr > .token.attr-value > .token.value.css {
   color: hsl(230, 8%, 24%);
+}
+[data-code-block-theme=one-light] div[data-type=codeBlock] {
+  /* CSS overrides */
 }
 [data-code-block-theme=one-light] div[data-type=codeBlock] .language-css .token.selector {
   color: hsl(5, 74%, 59%);
@@ -1379,17 +1608,26 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
 [data-code-block-theme=one-light] div[data-type=codeBlock] .language-css .token.atrule .token.rule {
   color: hsl(301, 63%, 40%);
 }
+[data-code-block-theme=one-light] div[data-type=codeBlock] {
+  /* JS overrides */
+}
 [data-code-block-theme=one-light] div[data-type=codeBlock] .language-javascript .token.operator {
   color: hsl(301, 63%, 40%);
 }
 [data-code-block-theme=one-light] div[data-type=codeBlock] .language-javascript .token.template-string > .token.interpolation > .token.interpolation-punctuation.punctuation {
   color: hsl(344, 84%, 43%);
 }
+[data-code-block-theme=one-light] div[data-type=codeBlock] {
+  /* JSON overrides */
+}
 [data-code-block-theme=one-light] div[data-type=codeBlock] .language-json .token.operator {
   color: hsl(230, 8%, 24%);
 }
 [data-code-block-theme=one-light] div[data-type=codeBlock] .language-json .token.null.keyword {
   color: hsl(35, 99%, 36%);
+}
+[data-code-block-theme=one-light] div[data-type=codeBlock] {
+  /* MD overrides */
 }
 [data-code-block-theme=one-light] div[data-type=codeBlock] .language-markdown .token.url,
 [data-code-block-theme=one-light] div[data-type=codeBlock] .language-markdown .token.url > .token.operator,
@@ -1423,6 +1661,9 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
 [data-code-block-theme=one-light] div[data-type=codeBlock] .language-markdown .token.title.important > .token.punctuation {
   color: hsl(5, 74%, 59%);
 }
+[data-code-block-theme=one-light] div[data-type=codeBlock] {
+  /* General */
+}
 [data-code-block-theme=one-light] div[data-type=codeBlock] .token.bold {
   font-weight: bold;
 }
@@ -1436,14 +1677,26 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
 [data-code-block-theme=one-light] div[data-type=codeBlock] .token.namespace {
   opacity: 0.8;
 }
+[data-code-block-theme=one-light] div[data-type=codeBlock] {
+  /* Plugin overrides */
+  /* Selectors should have higher specificity than those in the plugins' default stylesheets */
+  /* Show Invisibles plugin overrides */
+}
 [data-code-block-theme=one-light] div[data-type=codeBlock] .token.token.tab:not(:empty):before,
 [data-code-block-theme=one-light] div[data-type=codeBlock] .token.token.cr:before,
 [data-code-block-theme=one-light] div[data-type=codeBlock] .token.token.lf:before,
 [data-code-block-theme=one-light] div[data-type=codeBlock] .token.token.space:before {
   color: hsla(230, 8%, 24%, 0.2);
 }
+[data-code-block-theme=one-light] div[data-type=codeBlock] {
+  /* Toolbar plugin overrides */
+  /* Space out all buttons and move them away from the right edge of the code block */
+}
 [data-code-block-theme=one-light] div[data-type=codeBlock] div.code-toolbar > .toolbar.toolbar > .toolbar-item {
   margin-right: 0.4em;
+}
+[data-code-block-theme=one-light] div[data-type=codeBlock] {
+  /* Styling the buttons */
 }
 [data-code-block-theme=one-light] div[data-type=codeBlock] div.code-toolbar > .toolbar.toolbar > .toolbar-item > button,
 [data-code-block-theme=one-light] div[data-type=codeBlock] div.code-toolbar > .toolbar.toolbar > .toolbar-item > a,
@@ -1462,8 +1715,15 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   background: hsl(230, 1%, 78%); /* custom: darken(--syntax-bg, 20%) */
   color: hsl(230, 8%, 24%);
 }
+[data-code-block-theme=one-light] div[data-type=codeBlock] {
+  /* Line Highlight plugin overrides */
+  /* The highlighted line itself */
+}
 [data-code-block-theme=one-light] div[data-type=codeBlock] .line-highlight.line-highlight {
   background: hsla(230, 8%, 24%, 0.05);
+}
+[data-code-block-theme=one-light] div[data-type=codeBlock] {
+  /* Default line numbers in Line Highlight plugin */
 }
 [data-code-block-theme=one-light] div[data-type=codeBlock] .line-highlight.line-highlight:before,
 [data-code-block-theme=one-light] div[data-type=codeBlock] .line-highlight.line-highlight[data-end]:after {
@@ -1473,16 +1733,31 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   border-radius: 0.3em;
   box-shadow: 0 2px 0 0 rgba(0, 0, 0, 0.2); /* same as Toolbar plugin default */
 }
+[data-code-block-theme=one-light] div[data-type=codeBlock] {
+  /* Hovering over a linkable line number (in the gutter area) */
+  /* Requires Line Numbers plugin as well */
+}
 [data-code-block-theme=one-light] div[data-type=codeBlock] pre[id].linkable-line-numbers.linkable-line-numbers span.line-numbers-rows > span:hover:before {
   background-color: hsla(230, 8%, 24%, 0.05);
+}
+[data-code-block-theme=one-light] div[data-type=codeBlock] {
+  /* Line Numbers and Command Line plugins overrides */
+  /* Line separating gutter from coding area */
 }
 [data-code-block-theme=one-light] div[data-type=codeBlock] .line-numbers.line-numbers .line-numbers-rows,
 [data-code-block-theme=one-light] div[data-type=codeBlock] .command-line .command-line-prompt {
   border-right-color: hsla(230, 8%, 24%, 0.2);
 }
+[data-code-block-theme=one-light] div[data-type=codeBlock] {
+  /* Stuff in the gutter */
+}
 [data-code-block-theme=one-light] div[data-type=codeBlock] .line-numbers .line-numbers-rows > span:before,
 [data-code-block-theme=one-light] div[data-type=codeBlock] .command-line .command-line-prompt > span:before {
   color: hsl(230, 1%, 62%);
+}
+[data-code-block-theme=one-light] div[data-type=codeBlock] {
+  /* Match Braces plugin overrides */
+  /* Note: Outline colour is inherited from the braces */
 }
 [data-code-block-theme=one-light] div[data-type=codeBlock] .rainbow-braces .token.token.punctuation.brace-level-1,
 [data-code-block-theme=one-light] div[data-type=codeBlock] .rainbow-braces .token.token.punctuation.brace-level-5,
@@ -1503,6 +1778,10 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
 [data-code-block-theme=one-light] div[data-type=codeBlock] .rainbow-braces .token.token.punctuation.brace-level-8,
 [data-code-block-theme=one-light] div[data-type=codeBlock] .rainbow-braces .token.token.punctuation.brace-level-12 {
   color: hsl(301, 63%, 40%);
+}
+[data-code-block-theme=one-light] div[data-type=codeBlock] {
+  /* Diff Highlight plugin overrides */
+  /* Taken from https://github.com/atom/github/blob/master/styles/variables.less */
 }
 [data-code-block-theme=one-light] div[data-type=codeBlock] pre.diff-highlight > code .token.token.deleted:not(.prefix),
 [data-code-block-theme=one-light] div[data-type=codeBlock] pre > code.diff-highlight .token.token.deleted:not(.prefix) {
@@ -1536,14 +1815,25 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
 [data-code-block-theme=one-light] div[data-type=codeBlock] pre > code.diff-highlight .token.token.inserted:not(.prefix) *::selection {
   background-color: hsla(135, 73%, 55%, 0.25);
 }
+[data-code-block-theme=one-light] div[data-type=codeBlock] {
+  /* Previewers plugin overrides */
+  /* Based on https://github.com/atom-community/atom-ide-datatip/blob/master/styles/atom-ide-datatips.less and https://github.com/atom/atom/blob/master/packages/one-light-ui */
+  /* Border around popup */
+}
 [data-code-block-theme=one-light] div[data-type=codeBlock] .prism-previewer.prism-previewer:before,
 [data-code-block-theme=one-light] div[data-type=codeBlock] .prism-previewer-gradient.prism-previewer-gradient div {
   border-color: rgb(242, 242, 242);
+}
+[data-code-block-theme=one-light] div[data-type=codeBlock] {
+  /* Angle and time should remain as circles and are hence not included */
 }
 [data-code-block-theme=one-light] div[data-type=codeBlock] .prism-previewer-color.prism-previewer-color:before,
 [data-code-block-theme=one-light] div[data-type=codeBlock] .prism-previewer-gradient.prism-previewer-gradient div,
 [data-code-block-theme=one-light] div[data-type=codeBlock] .prism-previewer-easing.prism-previewer-easing:before {
   border-radius: 0.3em;
+}
+[data-code-block-theme=one-light] div[data-type=codeBlock] {
+  /* Triangles pointing to the code */
 }
 [data-code-block-theme=one-light] div[data-type=codeBlock] .prism-previewer.prism-previewer:after {
   border-top-color: rgb(242, 242, 242);
@@ -1551,34 +1841,36 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
 [data-code-block-theme=one-light] div[data-type=codeBlock] .prism-previewer-flipped.prism-previewer-flipped.after {
   border-bottom-color: rgb(242, 242, 242);
 }
+[data-code-block-theme=one-light] div[data-type=codeBlock] {
+  /* Background colour within the popup */
+}
 [data-code-block-theme=one-light] div[data-type=codeBlock] .prism-previewer-angle.prism-previewer-angle:before,
 [data-code-block-theme=one-light] div[data-type=codeBlock] .prism-previewer-time.prism-previewer-time:before,
 [data-code-block-theme=one-light] div[data-type=codeBlock] .prism-previewer-easing.prism-previewer-easing {
   background: hsl(0, 0%, 100%);
+}
+[data-code-block-theme=one-light] div[data-type=codeBlock] {
+  /* For angle, this is the positive area (eg. 90deg will display one quadrant in this colour) */
+  /* For time, this is the alternate colour */
 }
 [data-code-block-theme=one-light] div[data-type=codeBlock] .prism-previewer-angle.prism-previewer-angle circle,
 [data-code-block-theme=one-light] div[data-type=codeBlock] .prism-previewer-time.prism-previewer-time circle {
   stroke: hsl(230, 8%, 24%);
   stroke-opacity: 1;
 }
+[data-code-block-theme=one-light] div[data-type=codeBlock] {
+  /* Stroke colours of the handle, direction point, and vector itself */
+}
 [data-code-block-theme=one-light] div[data-type=codeBlock] .prism-previewer-easing.prism-previewer-easing circle,
 [data-code-block-theme=one-light] div[data-type=codeBlock] .prism-previewer-easing.prism-previewer-easing path,
 [data-code-block-theme=one-light] div[data-type=codeBlock] .prism-previewer-easing.prism-previewer-easing line {
   stroke: hsl(230, 8%, 24%);
 }
+[data-code-block-theme=one-light] div[data-type=codeBlock] {
+  /* Fill colour of the handle */
+}
 [data-code-block-theme=one-light] div[data-type=codeBlock] .prism-previewer-easing.prism-previewer-easing circle {
   fill: transparent;
-}
-[data-code-block-theme=vs-dark] div[data-type=codeBlock] {
-  /*********************************************************
-  * Tokens
-  */
-  /*********************************************************
-  * Language Specific
-  */
-  /*********************************************************
-  * Line highlighting
-  */
 }
 [data-code-block-theme=vs-dark] div[data-type=codeBlock] pre[class*=language-],
 [data-code-block-theme=vs-dark] div[data-type=codeBlock] code[class*=language-] {
@@ -1624,6 +1916,11 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   border-radius: 0.3em;
   color: #db4c69;
   background: #1e1e1e;
+}
+[data-code-block-theme=vs-dark] div[data-type=codeBlock] {
+  /*********************************************************
+  * Tokens
+  */
 }
 [data-code-block-theme=vs-dark] div[data-type=codeBlock] .namespace {
   opacity: 0.7;
@@ -1765,6 +2062,11 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
 [data-code-block-theme=vs-dark] div[data-type=codeBlock] .token.namespace {
   color: #4ec9b0;
 }
+[data-code-block-theme=vs-dark] div[data-type=codeBlock] {
+  /*********************************************************
+  * Language Specific
+  */
+}
 [data-code-block-theme=vs-dark] div[data-type=codeBlock] pre[class*=language-javascript],
 [data-code-block-theme=vs-dark] div[data-type=codeBlock] code[class*=language-javascript],
 [data-code-block-theme=vs-dark] div[data-type=codeBlock] pre[class*=language-jsx],
@@ -1789,6 +2091,11 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
 [data-code-block-theme=vs-dark] div[data-type=codeBlock] .language-html .token.punctuation {
   color: #808080;
 }
+[data-code-block-theme=vs-dark] div[data-type=codeBlock] {
+  /*********************************************************
+  * Line highlighting
+  */
+}
 [data-code-block-theme=vs-dark] div[data-type=codeBlock] pre[class*=language-] > code[class*=language-] {
   position: relative;
   z-index: 1;
@@ -1803,14 +2110,6 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
    * VS theme by Andrew Lock (https://andrewlock.net)
    * Inspired by Visual Studio syntax coloring
    */
-  /* Code blocks */
-  /* Inline code */
-  /* overrides color-values for the Line Numbers plugin
-   * http://prismjs.com/plugins/line-numbers/
-   */
-  /* overrides color-values for the Line Highlight plugin
-  * http://prismjs.com/plugins/line-highlight/
-  */
 }
 [data-code-block-theme=vs-light] div[data-type=codeBlock] code[class*=language-],
 [data-code-block-theme=vs-light] div[data-type=codeBlock] pre[class*=language-] {
@@ -1842,12 +2141,18 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
 [data-code-block-theme=vs-light] div[data-type=codeBlock] code[class*=language-]::selection, [data-code-block-theme=vs-light] div[data-type=codeBlock] code[class*=language-] ::selection {
   background: #C1DEF1;
 }
+[data-code-block-theme=vs-light] div[data-type=codeBlock] {
+  /* Code blocks */
+}
 [data-code-block-theme=vs-light] div[data-type=codeBlock] pre[class*=language-] {
   padding: 1em;
   margin: 0.5em 0;
   overflow: auto;
   border: 1px solid #dddddd;
   background-color: white;
+}
+[data-code-block-theme=vs-light] div[data-type=codeBlock] {
+  /* Inline code */
 }
 [data-code-block-theme=vs-light] div[data-type=codeBlock] :not(pre) > code[class*=language-] {
   padding: 0.2em;
@@ -1930,11 +2235,21 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   background: #ffff00;
   color: #393A34;
 }
+[data-code-block-theme=vs-light] div[data-type=codeBlock] {
+  /* overrides color-values for the Line Numbers plugin
+   * http://prismjs.com/plugins/line-numbers/
+   */
+}
 [data-code-block-theme=vs-light] div[data-type=codeBlock] .line-numbers.line-numbers .line-numbers-rows {
   border-right-color: #a5a5a5;
 }
 [data-code-block-theme=vs-light] div[data-type=codeBlock] .line-numbers .line-numbers-rows > span:before {
   color: #2B91AF;
+}
+[data-code-block-theme=vs-light] div[data-type=codeBlock] {
+  /* overrides color-values for the Line Highlight plugin
+  * http://prismjs.com/plugins/line-highlight/
+  */
 }
 [data-code-block-theme=vs-light] div[data-type=codeBlock] .line-highlight.line-highlight {
   background: rgba(193, 222, 241, 0.2);
@@ -1949,8 +2264,6 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
    * Loosely based on Monokai textmate theme by http://www.monokai.nl/
    * @author ocodia
    */
-  /* Code blocks */
-  /* Inline code */
 }
 [data-code-block-theme=okaidia] div[data-type=codeBlock] code[class*=language-],
 [data-code-block-theme=okaidia] div[data-type=codeBlock] pre[class*=language-] {
@@ -1973,6 +2286,9 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   -ms-hyphens: none;
   hyphens: none;
 }
+[data-code-block-theme=okaidia] div[data-type=codeBlock] {
+  /* Code blocks */
+}
 [data-code-block-theme=okaidia] div[data-type=codeBlock] pre[class*=language-] {
   padding: 1em;
   margin: 0.5em 0;
@@ -1982,6 +2298,9 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
 [data-code-block-theme=okaidia] div[data-type=codeBlock] :not(pre) > code[class*=language-],
 [data-code-block-theme=okaidia] div[data-type=codeBlock] pre[class*=language-] {
   background: #272822;
+}
+[data-code-block-theme=okaidia] div[data-type=codeBlock] {
+  /* Inline code */
 }
 [data-code-block-theme=okaidia] div[data-type=codeBlock] :not(pre) > code[class*=language-] {
   padding: 0.1em;
@@ -2058,11 +2377,6 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
    * Based (more or less) on the Twilight theme originally of Textmate fame.
    * @author Remy Bach
    */
-  /* Code blocks */
-  /* Text Selection colour */
-  /* Inline code */
-  /* Markup */
-  /* Make the tokens sit above the line highlight so the colours don't look faded. */
 }
 [data-code-block-theme=twilight] div[data-type=codeBlock] code[class*=language-],
 [data-code-block-theme=twilight] div[data-type=codeBlock] pre[class*=language-] {
@@ -2089,6 +2403,9 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
 [data-code-block-theme=twilight] div[data-type=codeBlock] :not(pre) > code[class*=language-] {
   background: hsl(0, 0%, 8%); /* #141414 */
 }
+[data-code-block-theme=twilight] div[data-type=codeBlock] {
+  /* Code blocks */
+}
 [data-code-block-theme=twilight] div[data-type=codeBlock] pre[class*=language-] {
   border-radius: 0.5em;
   border: 0.3em solid hsl(0, 0%, 33%); /* #282A2B */
@@ -2105,6 +2422,9 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   /* Safari */
   background: hsl(200, 4%, 16%); /* #282A2B */
 }
+[data-code-block-theme=twilight] div[data-type=codeBlock] {
+  /* Text Selection colour */
+}
 [data-code-block-theme=twilight] div[data-type=codeBlock] pre[class*=language-]::-moz-selection, [data-code-block-theme=twilight] div[data-type=codeBlock] pre[class*=language-] ::-moz-selection,
 [data-code-block-theme=twilight] div[data-type=codeBlock] code[class*=language-]::-moz-selection, [data-code-block-theme=twilight] div[data-type=codeBlock] code[class*=language-] ::-moz-selection {
   text-shadow: none;
@@ -2114,6 +2434,9 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
 [data-code-block-theme=twilight] div[data-type=codeBlock] code[class*=language-]::selection, [data-code-block-theme=twilight] div[data-type=codeBlock] code[class*=language-] ::selection {
   text-shadow: none;
   background: hsla(0, 0%, 93%, 0.15); /* #EDEDED */
+}
+[data-code-block-theme=twilight] div[data-type=codeBlock] {
+  /* Inline code */
 }
 [data-code-block-theme=twilight] div[data-type=codeBlock] :not(pre) > code[class*=language-] {
   border-radius: 0.3em;
@@ -2182,10 +2505,16 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   padding: 1em 0 1em 3em;
   position: relative;
 }
+[data-code-block-theme=twilight] div[data-type=codeBlock] {
+  /* Markup */
+}
 [data-code-block-theme=twilight] div[data-type=codeBlock] .language-markup .token.tag,
 [data-code-block-theme=twilight] div[data-type=codeBlock] .language-markup .token.attr-name,
 [data-code-block-theme=twilight] div[data-type=codeBlock] .language-markup .token.punctuation {
   color: hsl(33, 33%, 52%); /* #AC885B */
+}
+[data-code-block-theme=twilight] div[data-type=codeBlock] {
+  /* Make the tokens sit above the line highlight so the colours don't look faded. */
 }
 [data-code-block-theme=twilight] div[data-type=codeBlock] .token {
   position: relative;
@@ -2236,11 +2565,6 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
    * Based on https://github.com/tshedor/workshop-wp-theme (Example: http://workshop.kansan.com/category/sessions/basics or http://workshop.timshedor.com/category/sessions/basics);
    * @author Tim  Shedor
    */
-  /* Code blocks */
-  /* Margin bottom to accommodate shadow */
-  /* Inline code */
-  /* Plugin styles: Line Numbers */
-  /* Plugin styles: Line Highlight */
 }
 [data-code-block-theme=coy] div[data-type=codeBlock] code[class*=language-],
 [data-code-block-theme=coy] div[data-type=codeBlock] pre[class*=language-] {
@@ -2261,6 +2585,9 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   -moz-hyphens: none;
   -ms-hyphens: none;
   hyphens: none;
+}
+[data-code-block-theme=coy] div[data-type=codeBlock] {
+  /* Code blocks */
 }
 [data-code-block-theme=coy] div[data-type=codeBlock] pre[class*=language-] {
   position: relative;
@@ -2284,6 +2611,9 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   padding: 0 1em;
   display: block;
 }
+[data-code-block-theme=coy] div[data-type=codeBlock] {
+  /* Margin bottom to accommodate shadow */
+}
 [data-code-block-theme=coy] div[data-type=codeBlock] :not(pre) > code[class*=language-],
 [data-code-block-theme=coy] div[data-type=codeBlock] pre[class*=language-] {
   background-color: #fdfdfd;
@@ -2291,6 +2621,9 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   -moz-box-sizing: border-box;
   box-sizing: border-box;
   margin-bottom: 1em;
+}
+[data-code-block-theme=coy] div[data-type=codeBlock] {
+  /* Inline code */
 }
 [data-code-block-theme=coy] div[data-type=codeBlock] :not(pre) > code[class*=language-] {
   position: relative;
@@ -2401,6 +2734,9 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
     box-shadow: none;
   }
 }
+[data-code-block-theme=coy] div[data-type=codeBlock] {
+  /* Plugin styles: Line Numbers */
+}
 [data-code-block-theme=coy] div[data-type=codeBlock] pre[class*=language-].line-numbers.line-numbers {
   padding-left: 0;
 }
@@ -2409,6 +2745,9 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
 }
 [data-code-block-theme=coy] div[data-type=codeBlock] pre[class*=language-].line-numbers.line-numbers .line-numbers-rows {
   left: 0;
+}
+[data-code-block-theme=coy] div[data-type=codeBlock] {
+  /* Plugin styles: Line Highlight */
 }
 [data-code-block-theme=coy] div[data-type=codeBlock] pre[class*=language-][data-line] {
   padding-top: 0;
@@ -2453,8 +2792,6 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   cyan      #2aa198
   green     #859900
   */
-  /* Code blocks */
-  /* Inline code */
 }
 [data-code-block-theme=solarized-light] div[data-type=codeBlock] code[class*=language-],
 [data-code-block-theme=solarized-light] div[data-type=codeBlock] pre[class*=language-] {
@@ -2483,6 +2820,9 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
 [data-code-block-theme=solarized-light] div[data-type=codeBlock] code[class*=language-]::selection, [data-code-block-theme=solarized-light] div[data-type=codeBlock] code[class*=language-] ::selection {
   background: #073642; /* base02 */
 }
+[data-code-block-theme=solarized-light] div[data-type=codeBlock] {
+  /* Code blocks */
+}
 [data-code-block-theme=solarized-light] div[data-type=codeBlock] pre[class*=language-] {
   padding: 1em;
   margin: 0.5em 0;
@@ -2492,6 +2832,9 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
 [data-code-block-theme=solarized-light] div[data-type=codeBlock] :not(pre) > code[class*=language-],
 [data-code-block-theme=solarized-light] div[data-type=codeBlock] pre[class*=language-] {
   background-color: #fdf6e3; /* base3 */
+}
+[data-code-block-theme=solarized-light] div[data-type=codeBlock] {
+  /* Inline code */
 }
 [data-code-block-theme=solarized-light] div[data-type=codeBlock] :not(pre) > code[class*=language-] {
   padding: 0.1em;
@@ -2680,6 +3023,215 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   justify-content: flex-start;
 }
 
+.cherry-panel-cols {
+  --panel-cols-gap: 32px;
+  --panel-cols-divider: 1px dotted var(--md-hr-border, rgba(0, 0, 0, 0.011));
+  --panel-col-min-width: 180px;
+  display: grid;
+  gap: 0;
+  margin: var(--panel-cols-margin, 16px 0);
+  align-items: stretch;
+  width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
+}
+.cherry-panel-cols .cherry-panel--col {
+  min-width: var(--panel-col-min-width, 180px);
+  box-sizing: border-box;
+  padding: var(--panel-col-padding, 0);
+  background: var(--panel-col-bg, transparent);
+  border-radius: var(--panel-col-border-radius, 0);
+  line-height: 1.7;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+.cherry-panel-cols .cherry-panel--col > *:first-child {
+  margin-top: 0;
+}
+.cherry-panel-cols .cherry-panel--col > *:last-child {
+  margin-bottom: 0;
+}
+.cherry-panel-cols .cherry-panel--col img,
+.cherry-panel-cols .cherry-panel--col video,
+.cherry-panel-cols .cherry-panel--col iframe {
+  max-width: 100%;
+  height: auto;
+}
+.cherry-panel-cols .cherry-panel--col pre,
+.cherry-panel-cols .cherry-panel--col table {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.cherry-panel-cols .cherry-panel--col table {
+  width: 100%;
+  display: block;
+}
+.cherry-panel-cols .cherry-panel--col + .cherry-panel--col {
+  border-left: var(--panel-cols-divider);
+  padding-left: calc(var(--panel-cols-gap) / 2);
+}
+.cherry-panel-cols .cherry-panel--col:not(:last-child) {
+  padding-right: calc(var(--panel-cols-gap) / 2);
+}
+
+.cherry-panel-cols__cols {
+  grid-template-columns: repeat(var(--cols, 2), minmax(var(--panel-col-min-width, 180px), 1fr));
+}
+
+.cherry-panel-cols__2cols {
+  grid-template-columns: repeat(2, minmax(var(--panel-col-min-width, 180px), 1fr));
+}
+
+.cherry-panel-cols__3cols {
+  grid-template-columns: repeat(3, minmax(var(--panel-col-min-width, 180px), 1fr));
+}
+
+@media (max-width: 640px) {
+  .cherry-panel-cols__cols,
+  .cherry-panel-cols__2cols,
+  .cherry-panel-cols__3cols {
+    grid-template-columns: minmax(0, 1fr);
+    overflow-x: visible;
+  }
+  .cherry-panel-cols__cols .cherry-panel--col,
+  .cherry-panel-cols__2cols .cherry-panel--col,
+  .cherry-panel-cols__3cols .cherry-panel--col {
+    min-width: 0;
+  }
+  .cherry-panel-cols__cols .cherry-panel--col + .cherry-panel--col,
+  .cherry-panel-cols__2cols .cherry-panel--col + .cherry-panel--col,
+  .cherry-panel-cols__3cols .cherry-panel--col + .cherry-panel--col {
+    border-left: none;
+    border-top: var(--panel-cols-divider);
+    padding-left: 0;
+    padding-top: calc(var(--panel-cols-gap, 32px) / 2);
+  }
+  .cherry-panel-cols__cols .cherry-panel--col:not(:last-child),
+  .cherry-panel-cols__2cols .cherry-panel--col:not(:last-child),
+  .cherry-panel-cols__3cols .cherry-panel--col:not(:last-child) {
+    padding-right: 0;
+    padding-bottom: calc(var(--panel-cols-gap, 32px) / 2);
+  }
+}
+.cherry-tabs {
+  --tabs-gap: var(--panel-cols-gap, 32px);
+  --tabs-label-color: var(--md-text-color, inherit);
+  --tabs-label-active-color: var(--md-link-color, #0d6dfe);
+  --tabs-label-active-border-color: var(--md-link-color, #0d6dfe);
+  --tabs-label-hover-bg: var(--panel-primary-bg, rgba(13, 109, 254, 0.06));
+  --tabs-border-color: var(--md-hr-border, rgba(0, 0, 0, 0.12));
+  --tabs-panel-padding: 12px 0;
+  display: block;
+  margin: var(--tabs-margin, 16px 0);
+  width: 100%;
+  box-sizing: border-box;
+  position: relative;
+}
+.cherry-tabs .cherry-tabs--radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.cherry-tabs .cherry-tabs--labels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  border-bottom: 1px solid var(--tabs-border-color);
+  margin: 0;
+  padding: 0;
+}
+.cherry-tabs .cherry-tabs--label {
+  display: inline-block;
+  padding: 8px 16px;
+  margin: 0;
+  cursor: pointer;
+  color: var(--tabs-label-color);
+  border-bottom: 2px solid transparent;
+  margin-bottom: -1px;
+  user-select: none;
+  transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease;
+  line-height: 1.5;
+  font-weight: 500;
+}
+.cherry-tabs .cherry-tabs--label:hover {
+  background: var(--tabs-label-hover-bg);
+}
+.cherry-tabs .cherry-tabs--panels {
+  position: relative;
+  padding: var(--tabs-panel-padding);
+}
+.cherry-tabs .cherry-tabs--panel {
+  display: none;
+  line-height: 1.7;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+.cherry-tabs .cherry-tabs--panel > *:first-child {
+  margin-top: 0;
+}
+.cherry-tabs .cherry-tabs--panel > *:last-child {
+  margin-bottom: 0;
+}
+.cherry-tabs .cherry-tabs--panel img,
+.cherry-tabs .cherry-tabs--panel video,
+.cherry-tabs .cherry-tabs--panel iframe {
+  max-width: 100%;
+  height: auto;
+}
+.cherry-tabs .cherry-tabs--panel pre,
+.cherry-tabs .cherry-tabs--panel table {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.cherry-tabs .cherry-tabs--panel table {
+  width: 100%;
+  display: block;
+}
+.cherry-tabs .cherry-tabs--radio__0:checked ~ .cherry-tabs--labels .cherry-tabs--label__0,
+.cherry-tabs .cherry-tabs--radio__1:checked ~ .cherry-tabs--labels .cherry-tabs--label__1,
+.cherry-tabs .cherry-tabs--radio__2:checked ~ .cherry-tabs--labels .cherry-tabs--label__2,
+.cherry-tabs .cherry-tabs--radio__3:checked ~ .cherry-tabs--labels .cherry-tabs--label__3,
+.cherry-tabs .cherry-tabs--radio__4:checked ~ .cherry-tabs--labels .cherry-tabs--label__4,
+.cherry-tabs .cherry-tabs--radio__5:checked ~ .cherry-tabs--labels .cherry-tabs--label__5,
+.cherry-tabs .cherry-tabs--radio__6:checked ~ .cherry-tabs--labels .cherry-tabs--label__6,
+.cherry-tabs .cherry-tabs--radio__7:checked ~ .cherry-tabs--labels .cherry-tabs--label__7,
+.cherry-tabs .cherry-tabs--radio__8:checked ~ .cherry-tabs--labels .cherry-tabs--label__8,
+.cherry-tabs .cherry-tabs--radio__9:checked ~ .cherry-tabs--labels .cherry-tabs--label__9 {
+  color: var(--tabs-label-active-color);
+  border-bottom-color: var(--tabs-label-active-border-color);
+  background: transparent;
+}
+.cherry-tabs .cherry-tabs--radio__0:checked ~ .cherry-tabs--panels .cherry-tabs--panel__0,
+.cherry-tabs .cherry-tabs--radio__1:checked ~ .cherry-tabs--panels .cherry-tabs--panel__1,
+.cherry-tabs .cherry-tabs--radio__2:checked ~ .cherry-tabs--panels .cherry-tabs--panel__2,
+.cherry-tabs .cherry-tabs--radio__3:checked ~ .cherry-tabs--panels .cherry-tabs--panel__3,
+.cherry-tabs .cherry-tabs--radio__4:checked ~ .cherry-tabs--panels .cherry-tabs--panel__4,
+.cherry-tabs .cherry-tabs--radio__5:checked ~ .cherry-tabs--panels .cherry-tabs--panel__5,
+.cherry-tabs .cherry-tabs--radio__6:checked ~ .cherry-tabs--panels .cherry-tabs--panel__6,
+.cherry-tabs .cherry-tabs--radio__7:checked ~ .cherry-tabs--panels .cherry-tabs--panel__7,
+.cherry-tabs .cherry-tabs--radio__8:checked ~ .cherry-tabs--panels .cherry-tabs--panel__8,
+.cherry-tabs .cherry-tabs--radio__9:checked ~ .cherry-tabs--panels .cherry-tabs--panel__9 {
+  display: block;
+}
+.cherry-tabs .cherry-tabs--radio__0:focus-visible ~ .cherry-tabs--labels .cherry-tabs--label__0,
+.cherry-tabs .cherry-tabs--radio__1:focus-visible ~ .cherry-tabs--labels .cherry-tabs--label__1,
+.cherry-tabs .cherry-tabs--radio__2:focus-visible ~ .cherry-tabs--labels .cherry-tabs--label__2,
+.cherry-tabs .cherry-tabs--radio__3:focus-visible ~ .cherry-tabs--labels .cherry-tabs--label__3,
+.cherry-tabs .cherry-tabs--radio__4:focus-visible ~ .cherry-tabs--labels .cherry-tabs--label__4,
+.cherry-tabs .cherry-tabs--radio__5:focus-visible ~ .cherry-tabs--labels .cherry-tabs--label__5,
+.cherry-tabs .cherry-tabs--radio__6:focus-visible ~ .cherry-tabs--labels .cherry-tabs--label__6,
+.cherry-tabs .cherry-tabs--radio__7:focus-visible ~ .cherry-tabs--labels .cherry-tabs--label__7,
+.cherry-tabs .cherry-tabs--radio__8:focus-visible ~ .cherry-tabs--labels .cherry-tabs--label__8,
+.cherry-tabs .cherry-tabs--radio__9:focus-visible ~ .cherry-tabs--labels .cherry-tabs--label__9 {
+  outline: 2px solid var(--tabs-label-active-border-color);
+  outline-offset: -2px;
+}
+
 .cherry-panel {
   margin: var(--panel-margin, 10px 0);
   overflow: hidden;
@@ -2721,7 +3273,7 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   --panel-body-bg: var(--panel-primary-body-bg, transparent);
   --panel-body-color: var(--panel-primary-body-color, #0a58ca);
   --panel-body-border-radius: var(--panel-primary-body-border-radius, 0);
-  --panel-icon: var(--panel-primary-icon, "");
+  --panel-icon: var(--panel-primary-icon, '\EA6A');
 }
 
 .cherry-panel__info {
@@ -2735,7 +3287,7 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   --panel-body-bg: var(--panel-info-body-bg, transparent);
   --panel-body-color: var(--panel-info-body-color, #087990);
   --panel-body-border-radius: var(--panel-info-body-border-radius, 0);
-  --panel-icon: var(--panel-info-icon, "");
+  --panel-icon: var(--panel-info-icon, '\EA69');
 }
 
 .cherry-panel__warning {
@@ -2749,7 +3301,7 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   --panel-body-bg: var(--panel-warning-body-bg, transparent);
   --panel-body-color: var(--panel-warning-body-color, #997404);
   --panel-body-border-radius: var(--panel-warning-body-border-radius, 0);
-  --panel-icon: var(--panel-warning-icon, "");
+  --panel-icon: var(--panel-warning-icon, '\EA6B');
 }
 
 .cherry-panel__danger {
@@ -2763,7 +3315,7 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   --panel-body-bg: var(--panel-danger-body-bg, transparent);
   --panel-body-color: var(--panel-danger-body-color, #b02a37);
   --panel-body-border-radius: var(--panel-danger-body-border-radius, 0);
-  --panel-icon: var(--panel-danger-icon, "");
+  --panel-icon: var(--panel-danger-icon, '\EA68');
 }
 
 .cherry-panel__success {
@@ -2777,10 +3329,391 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   --panel-body-bg: var(--panel-success-body-bg, transparent);
   --panel-body-color: var(--panel-success-body-color, #146c43);
   --panel-body-border-radius: var(--panel-success-body-border-radius, 0);
-  --panel-icon: var(--panel-success-icon, "");
+  --panel-icon: var(--panel-success-icon, '\EA67');
 }
 
-/** 引入自带的主题 */
+/* ========== GFM Alerts（GitHub Flavored Markdown Alerts） ==========
+   语法：
+     > [!NOTE] / [!TIP] / [!IMPORTANT] / [!WARNING] / [!CAUTION]
+     > 正文内容...
+   复用 blockquote 结构，通过 .cherry-alert__xxx 修饰左边彩色竖条 + 标题图标，
+   视觉风格贴近 GitHub 原生 Alerts。 */
+.cherry-markdown blockquote.cherry-alert {
+  --alert-color: var(--alert-note-color, #0969da);
+  --alert-bg: var(--alert-note-bg, rgba(9, 105, 218, 0.06));
+  position: relative;
+  margin: 16px 0;
+  padding: 8px 16px;
+  color: inherit;
+  border-left: 4px solid var(--alert-color);
+  background: var(--alert-bg);
+  border-radius: 0 var(--radius-md, 6px) var(--radius-md, 6px) 0;
+}
+
+.cherry-markdown blockquote.cherry-alert > p {
+  margin: 4px 0;
+}
+
+.cherry-markdown blockquote.cherry-alert .cherry-alert--title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--alert-color);
+}
+
+.cherry-markdown blockquote.cherry-alert .cherry-alert--icon {
+  display: inline-flex;
+  width: 16px;
+  height: 16px;
+  font-family: "ch-icon";
+  font-weight: normal;
+  font-size: 16px;
+  line-height: 1;
+  align-items: center;
+  justify-content: center;
+}
+
+.cherry-markdown blockquote.cherry-alert__note {
+  --alert-color: var(--alert-note-color, #0969da);
+  --alert-bg: var(--alert-note-bg, rgba(9, 105, 218, 0.06));
+}
+
+.cherry-markdown blockquote.cherry-alert__note .cherry-alert--icon::before {
+  content: var(--alert-note-icon, "\ea69"); /* info 图标 */
+}
+
+.cherry-markdown blockquote.cherry-alert__tip {
+  --alert-color: var(--alert-tip-color, #1a7f37);
+  --alert-bg: var(--alert-tip-bg, rgba(26, 127, 55, 0.06));
+}
+
+.cherry-markdown blockquote.cherry-alert__tip .cherry-alert--icon::before {
+  content: var(--alert-tip-icon, "\ea67"); /* success 图标 */
+}
+
+.cherry-markdown blockquote.cherry-alert__important {
+  --alert-color: var(--alert-important-color, #8250df);
+  --alert-bg: var(--alert-important-bg, rgba(130, 80, 223, 0.06));
+}
+
+.cherry-markdown blockquote.cherry-alert__important .cherry-alert--icon::before {
+  content: var(--alert-important-icon, "\ea6a"); /* primary 图标 */
+}
+
+.cherry-markdown blockquote.cherry-alert__warning {
+  --alert-color: var(--alert-warning-color, #9a6700);
+  --alert-bg: var(--alert-warning-bg, rgba(154, 103, 0, 0.08));
+}
+
+.cherry-markdown blockquote.cherry-alert__warning .cherry-alert--icon::before {
+  content: var(--alert-warning-icon, "\ea6b"); /* warning 图标 */
+}
+
+.cherry-markdown blockquote.cherry-alert__caution {
+  --alert-color: var(--alert-caution-color, #cf222e);
+  --alert-bg: var(--alert-caution-bg, rgba(207, 34, 46, 0.06));
+}
+
+.cherry-markdown blockquote.cherry-alert__caution .cherry-alert--icon::before {
+  content: var(--alert-caution-icon, "\ea68"); /* danger 图标 */
+}
+
+/* ========== Timeline 时间线 ========== */
+.cherry-markdown .cherry-timeline {
+  margin: 20px 0;
+  padding: 4px 0;
+  color: var(--timeline-content-color, var(--base-font-color));
+}
+
+.cherry-markdown .cherry-timeline--header {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  padding: 0 0 14px 4px;
+  color: var(--timeline-header-color, var(--base-font-color));
+  letter-spacing: 0.2px;
+}
+
+.cherry-markdown .cherry-timeline--body {
+  position: relative;
+  padding-left: 24px;
+}
+
+/* 时间轴主干：由每个 item 各自绘制一段线，实现按状态分段的实线/虚线效果
+   - .cherry-timeline--item::before：贯穿当前 item 的一段线（从 item 顶部到底部）
+   - todo 状态：显示为虚线（表示尚未到达）
+   - 其它状态：显示为实线（表示已发生的进程）
+   相邻 item 之间无缝拼接，形成"从实到虚"的自然过渡 */
+.cherry-markdown .cherry-timeline--item {
+  position: relative;
+  padding: 2px 8px 14px 8px;
+  border-radius: var(--radius-md, 6px);
+  transition: background-color 0.2s ease;
+}
+
+/* 每个 item 自绘的时间线段（默认实线） */
+.cherry-markdown .cherry-timeline--item::before {
+  content: "";
+  position: absolute;
+  left: -18px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  border-radius: 1px;
+  background: var(--timeline-line-color, var(--base-border-color));
+  z-index: 0;
+}
+
+/* 首个 item：从节点下方开始画线（避免线段延伸到 header 里） */
+.cherry-markdown .cherry-timeline--item:first-child::before {
+  top: 22px;
+}
+
+/* 末个 item：只画到节点上边缘（避免线段延伸到内容末尾之外） */
+.cherry-markdown .cherry-timeline--item:last-child::before {
+  bottom: auto;
+  height: 6px;
+}
+
+/* 只有一个 item 时（既是首个也是末个），仅显示节点周围极短一段就够了；
+   直接隐藏这条线更简洁 */
+.cherry-markdown .cherry-timeline--item:first-child:last-child::before {
+  display: none;
+}
+
+.cherry-markdown .cherry-timeline--item:last-child {
+  padding-bottom: 0;
+}
+
+/* todo 状态：线段改为虚线，颜色变浅，表示"尚未到达"
+   使用 background linear-gradient 实现可精确控制间距的虚线（比 border-style: dashed 更可控） */
+.cherry-markdown .cherry-timeline--item__todo::before {
+  background: linear-gradient(to bottom, var(--timeline-line-color, var(--base-border-color)) 0, var(--timeline-line-color, var(--base-border-color)) 4px, transparent 4px, transparent 8px);
+  background-size: 2px 8px;
+  background-repeat: repeat-y;
+  opacity: 0.7;
+}
+
+/* hover：淡背景高亮
+   注意：不使用 transform 位移整条 item，避免带动节点脱离时间轴主干；
+   节点自身的 scale 通过 transform-origin: center 就地放大，保持与主干对齐 */
+.cherry-markdown .cherry-timeline--item:hover {
+  background: var(--secondary-color, rgba(53, 130, 251, 0.04));
+}
+
+/* 内容区在 hover 时轻微右移，保留"响应式"的视觉反馈；节点保持不动 */
+.cherry-markdown .cherry-timeline--item:hover .cherry-timeline--content {
+  transform: translateX(2px);
+}
+
+/* 节点：外层白色描边环形 + 微阴影，营造浮起感
+   left 计算：body 的 padding-left 是 24px，主干中心线在 body 的 left:6px+width:1px = 7px；
+   节点宽 14px，节点左边缘需落在 body 左边距 7-7=0 处，
+   相对 item（其起点 = body 左边缘 + 24px 内边距）需要 -24px 才能对齐主干中心 */
+.cherry-markdown .cherry-timeline--node {
+  position: absolute;
+  left: -24px;
+  top: 6px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--timeline-node-bg, var(--base-previewer-bg));
+  border: 2px solid var(--timeline-node-color, var(--oc-gray-5));
+  box-shadow: 0 0 0 3px var(--base-previewer-bg, #fff), 0 1px 2px rgba(0, 0, 0, 0.08);
+  box-sizing: border-box;
+  z-index: 1;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.cherry-markdown .cherry-timeline--item:hover .cherry-timeline--node {
+  transform: scale(1.15);
+}
+
+.cherry-markdown .cherry-timeline--content {
+  line-height: 1.65;
+  transition: transform 0.2s ease;
+}
+
+/* 时间戳：pill 徽章风格 */
+.cherry-markdown .cherry-timeline--time {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--timeline-time-color, var(--base-sub-font-color));
+  background: var(--oc-gray-1, rgba(0, 0, 0, 0.04));
+  padding: 2px 8px;
+  border-radius: 10px;
+  margin-bottom: 6px;
+  letter-spacing: 0.2px;
+}
+
+.cherry-markdown .cherry-timeline--title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--timeline-title-color, var(--md-heading-color));
+  margin-bottom: 4px;
+  line-height: 1.5;
+}
+
+.cherry-markdown .cherry-timeline--desc {
+  font-size: 13px;
+  color: var(--timeline-desc-color, var(--base-sub-font-color));
+  line-height: 1.6;
+}
+
+/* 修复描述段落多段时空隙断层 */
+.cherry-markdown .cherry-timeline--desc p {
+  margin: 2px 0;
+}
+
+.cherry-markdown .cherry-timeline--desc p:first-child {
+  margin-top: 0;
+}
+
+.cherry-markdown .cherry-timeline--desc p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- 状态：已完成 ---------- */
+.cherry-markdown .cherry-timeline--item__done .cherry-timeline--node {
+  background: var(--timeline-done-color, var(--color-success));
+  border-color: var(--timeline-done-color, var(--color-success));
+}
+
+.cherry-markdown .cherry-timeline--item__done .cherry-timeline--time {
+  color: var(--timeline-done-color, var(--color-success));
+  background: rgba(64, 192, 87, 0.1);
+}
+
+/* ---------- 状态：进行中（脉冲 + 主色时间戳） ---------- */
+.cherry-markdown .cherry-timeline--item__doing .cherry-timeline--node {
+  background: var(--timeline-doing-color, var(--primary-color));
+  border-color: var(--timeline-doing-color, var(--primary-color));
+  box-shadow: 0 0 0 3px var(--base-previewer-bg, #fff), 0 0 0 6px var(--timeline-doing-shadow-color, rgba(53, 130, 251, 0.18));
+  animation: cherry-timeline-pulse 1.8s ease-in-out infinite;
+}
+
+.cherry-markdown .cherry-timeline--item__doing .cherry-timeline--time {
+  color: var(--timeline-doing-color, var(--primary-color));
+  background: var(--secondary-color, rgba(53, 130, 251, 0.1));
+}
+
+.cherry-markdown .cherry-timeline--item__doing .cherry-timeline--title {
+  color: var(--timeline-doing-color, var(--primary-color));
+}
+
+@keyframes cherry-timeline-pulse {
+  0% {
+    box-shadow: 0 0 0 3px var(--base-previewer-bg, #fff), 0 0 0 3px var(--timeline-doing-pulse-from, rgba(53, 130, 251, 0.35));
+  }
+  70% {
+    box-shadow: 0 0 0 3px var(--base-previewer-bg, #fff), 0 0 0 10px var(--timeline-doing-pulse-to, rgba(53, 130, 251, 0));
+  }
+  100% {
+    box-shadow: 0 0 0 3px var(--base-previewer-bg, #fff), 0 0 0 10px var(--timeline-doing-pulse-to, rgba(53, 130, 251, 0));
+  }
+}
+/* ---------- 状态：待办 ---------- */
+.cherry-markdown .cherry-timeline--item__todo .cherry-timeline--node {
+  background: var(--timeline-todo-bg, var(--base-previewer-bg));
+  border-color: var(--timeline-todo-color, var(--oc-gray-5));
+}
+
+/* ---------- 状态：里程碑（菱形） ---------- */
+.cherry-markdown .cherry-timeline--item__milestone .cherry-timeline--node {
+  /* 与普通节点保持相同的 left 值，确保菱形中心与时间轴主干对齐 */
+  width: 14px;
+  height: 14px;
+  left: -24px;
+  top: 6px;
+  background: var(--timeline-milestone-color, var(--oc-yellow-6));
+  border-color: var(--timeline-milestone-color, var(--oc-yellow-6));
+  border-radius: 2px;
+  transform: rotate(45deg);
+  box-shadow: 0 0 0 3px var(--base-previewer-bg, #fff), 0 0 8px var(--timeline-milestone-color, rgba(250, 173, 20, 0.5));
+}
+
+.cherry-markdown .cherry-timeline--item__milestone:hover .cherry-timeline--node {
+  transform: rotate(45deg) scale(1.15);
+}
+
+.cherry-markdown .cherry-timeline--item__milestone .cherry-timeline--title {
+  color: var(--timeline-milestone-title-color, var(--oc-yellow-8));
+  font-weight: 700;
+}
+
+.cherry-markdown .cherry-timeline--item__milestone .cherry-timeline--time {
+  color: var(--timeline-milestone-title-color, var(--oc-yellow-8));
+  background: rgba(250, 173, 20, 0.12);
+}
+
+/* ---------- 状态：异常 ---------- */
+.cherry-markdown .cherry-timeline--item__error .cherry-timeline--node {
+  background: var(--timeline-error-color, var(--color-error));
+  border-color: var(--timeline-error-color, var(--color-error));
+}
+
+.cherry-markdown .cherry-timeline--item__error .cherry-timeline--title {
+  color: var(--timeline-error-title-color, var(--oc-red-7));
+}
+
+.cherry-markdown .cherry-timeline--item__error .cherry-timeline--time {
+  color: var(--timeline-error-title-color, var(--oc-red-7));
+  background: rgba(255, 77, 79, 0.1);
+}
+
+/* ---------- 无障碍：尊重用户的减少动效偏好 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .cherry-markdown .cherry-timeline--item,
+  .cherry-markdown .cherry-timeline--node,
+  .cherry-markdown .cherry-timeline--content {
+    transition: none;
+  }
+  .cherry-markdown .cherry-timeline--item:hover .cherry-timeline--content {
+    transform: none;
+  }
+  .cherry-markdown .cherry-timeline--item:hover .cherry-timeline--node,
+  .cherry-markdown .cherry-timeline--item__milestone:hover .cherry-timeline--node {
+    transform: none;
+  }
+  .cherry-markdown .cherry-timeline--item__milestone .cherry-timeline--node {
+    transform: rotate(45deg);
+  }
+  .cherry-markdown .cherry-timeline--item__doing .cherry-timeline--node {
+    animation: none;
+  }
+}
+/* ---------- 打印样式：去掉动画/hover 效果，保留结构 ---------- */
+@media print {
+  .cherry-markdown .cherry-timeline--item,
+  .cherry-markdown .cherry-timeline--node,
+  .cherry-markdown .cherry-timeline--content {
+    transition: none;
+  }
+  .cherry-markdown .cherry-timeline--item:hover {
+    background: transparent;
+  }
+  .cherry-markdown .cherry-timeline--item:hover .cherry-timeline--content {
+    transform: none;
+  }
+  .cherry-markdown .cherry-timeline--item__doing .cherry-timeline--node {
+    animation: none;
+  }
+  /* 打印时确保时间线段（每个 item 的 ::before）可见 */
+  .cherry-markdown .cherry-timeline--item::before {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .cherry-markdown .cherry-timeline--item__todo::before {
+    opacity: 1;
+  }
+}
+/** 引入自带的主题（保持与 cherry 一致的主题覆盖顺序） */
 /*
  * 默认主题
  */
@@ -2799,17 +3732,20 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   --toolbar-btn-hover-color: var(--primary-color);
   --toolbar-btn-active-bg: var(--secondary-color);
   --toolbar-split-color: var(--oc-blue-5);
+  --dropdown-item-hover-bg: var(--toolbar-btn-hover-bg);
+  --dropdown-item-hover-color: var(--toolbar-btn-hover-color);
   /* ========== 编辑器相关变量 ========== */
   --editor-header-color: var(--primary-color);
   --editor-string-color: var(--oc-blue-4);
   --editor-comment-color: var(--oc-blue-4);
   --editor-quote-color: var(--oc-gray-8);
   --editor-link-color: var(--oc-blue-4);
-  --editor-url-bg-color: var(--oc-blue-0);
+  --editor-url-color: var(--oc-blue-0);
   --editor-v2-color: var(--oc-gray-8);
   --editor-v3-color: var(--primary-color);
   --editor-keyword-color: var(--oc-blue-4);
   --editor-selection-bg: var(--oc-blue-2);
+  --editor-active-line-bg: rgba(231, 245, 255, 0.4);
   /* ========== Markdown 相关变量 ========== */
   --md-heading-color: var(--primary-color);
   --md-paragraph-color: var(--oc-gray-8);
@@ -2834,22 +3770,6 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
 }
 
 /** 预览区域样式 */
-.cherry-markdown.theme__default {
-  /** checklist 模式，未勾选时 */
-  /** checklist 模式，勾选时 */
-  /** 行内代码 */
-  /** 
-   * 代码块
-   */
-  /** 
-   * 表格
-   */
-  /** 可以理解为上下结构的音标，下部是文字，上部是对应的拼音 */
-  /** 脚注 */
-  /** 行间公式 */
-  /** 段落公式 */
-  /** 目录 */
-}
 .cherry-markdown.theme__default h1,
 .cherry-markdown.theme__default h2,
 .cherry-markdown.theme__default h3,
@@ -2858,9 +3778,55 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
 .cherry-markdown.theme__default h6 {
   /** 标题前面的锚点或序号 */
 }
+
+.cherry-markdown.theme__default {
+  /** checklist 模式，未勾选时 */
+}
+
+.cherry-markdown.theme__default {
+  /** checklist 模式，勾选时 */
+}
+
+.cherry-markdown.theme__default {
+  /** 行内代码 */
+}
+
+.cherry-markdown.theme__default {
+  /** 
+   * 代码块
+   */
+}
+
+.cherry-markdown.theme__default {
+  /** 
+   * 表格
+   */
+}
+
+.cherry-markdown.theme__default {
+  /** 可以理解为上下结构的音标，下部是文字，上部是对应的拼音 */
+}
+
 .cherry-markdown.theme__default ruby {
   /** 上部的拼音 */
 }
+
+.cherry-markdown.theme__default {
+  /** 脚注 */
+}
+
+.cherry-markdown.theme__default {
+  /** 行间公式 */
+}
+
+.cherry-markdown.theme__default {
+  /** 段落公式 */
+}
+
+.cherry-markdown.theme__default {
+  /** 目录 */
+}
+
 /*
  * 暗黑主题
  */
@@ -2885,11 +3851,12 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   --editor-comment-color: var(--oc-yellow-3);
   --editor-quote-color: var(--oc-gray-4);
   --editor-link-color: var(--oc-yellow-3);
-  --editor-url-bg-color: rgb(81, 56, 56);
+  --editor-url-color: rgb(81, 56, 56);
   --editor-v2-color: var(--oc-gray-4);
   --editor-v3-color: var(--primary-color);
   --editor-keyword-color: var(--oc-yellow-3);
   --editor-selection-bg: rgba(134, 142, 150, 0.8);
+  --editor-active-line-bg: rgba(134, 142, 150, 0.4);
   --dropdown-item-hover-bg: var(--oc-gray-9);
   --dropdown-item-hover-color: var(--oc-orange-5);
   --dropdown-item-active-bg: var(--secondary-color);
@@ -2922,48 +3889,52 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   --accordion-body-bg: var(--oc-gray-7);
   --accordion-body-border: var(--oc-gray-6);
   --accordion-body-color: var(--oc-gray-4);
+  /* ========== Mermaid 工具栏变量覆盖 ========== */
+  --mermaid-toolbar-slider-bg: rgba(255, 255, 255, 0.15);
+  --mermaid-toolbar-tab-active-color: #fff;
+  /* ========== Timeline 时间线变量覆盖 ========== */
+  --timeline-header-color: var(--oc-gray-3);
+  --timeline-line-color: var(--oc-gray-6);
+  --timeline-node-bg: var(--oc-gray-8);
+  --timeline-node-color: var(--oc-gray-5);
+  --timeline-content-color: var(--oc-gray-4);
+  --timeline-time-color: var(--oc-gray-5);
+  --timeline-title-color: var(--oc-gray-3);
+  --timeline-desc-color: var(--oc-gray-5);
+  --timeline-done-color: var(--oc-green-5);
+  --timeline-doing-color: var(--oc-blue-5);
+  --timeline-doing-shadow-color: rgba(59, 130, 246, 0.25);
+  --timeline-doing-pulse-from: rgba(59, 130, 246, 0.4);
+  --timeline-doing-pulse-to: rgba(59, 130, 246, 0);
+  --timeline-todo-bg: var(--oc-gray-8);
+  --timeline-todo-color: var(--oc-gray-6);
+  --timeline-milestone-color: var(--oc-yellow-5);
+  --timeline-milestone-title-color: var(--oc-yellow-4);
+  --timeline-error-color: var(--oc-red-5);
+  --timeline-error-title-color: var(--oc-red-4);
   /* 目录区域样式 */
 }
-.cherry.theme__dark .cherry-flex-toc:hover {
-  background-color: var(--oc-gray-4);
-  width: 260px;
-}
+
 .cherry.theme__dark .cherry-flex-toc .cherry-toc-head i:hover {
-  color: var(--primary-color);
+  color: var(--oc-orange-8);
 }
+
 .cherry.theme__dark .cherry-flex-toc .cherry-toc-list .cherry-toc-one-a {
   border-left-color: rgba(255, 146, 43, 0.3);
 }
+
 .cherry.theme__dark .cherry-flex-toc .cherry-toc-list .cherry-toc-one-a.current {
   border-left-color: var(--oc-orange-6);
   color: var(--oc-orange-6);
 }
+
 .cherry.theme__dark .cherry-flex-toc .cherry-toc-list .cherry-toc-one-a:hover {
   border-left-color: var(--oc-orange-4);
   color: var(--oc-orange-6);
 }
-.cherry.theme__dark .cherry-flex-toc.cherry-flex-toc__pure {
-  box-shadow: none;
-}
-.cherry.theme__dark .cherry-flex-toc.cherry-flex-toc__pure .cherry-toc-head .cherry-toc-title {
-  display: none;
-}
-.cherry.theme__dark .cherry-flex-toc.cherry-flex-toc__pure .cherry-toc-head .ch-icon-chevronsRight {
-  display: none;
-}
+
 .cherry.theme__dark .cherry-flex-toc.cherry-flex-toc__pure .cherry-toc-head .ch-icon-chevronsLeft {
-  display: inline;
   color: var(--oc-orange-6);
-}
-.cherry.theme__dark .cherry-flex-toc.cherry-flex-toc__pure .cherry-toc-list {
-  padding-left: 7px;
-}
-.cherry.theme__dark .cherry-flex-toc.cherry-flex-toc__pure .cherry-toc-list .cherry-toc-one-a {
-  overflow: hidden;
-  width: 0;
-  margin-bottom: 3px;
-  height: 5px;
-  border-left-width: 18px;
 }
 
 /** 快捷键配置面板样式 */
@@ -2972,6 +3943,29 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
 }
 
 /** 预览区域样式 */
+.cherry-markdown.theme__dark figure svg:not(.echarts-svg) path,
+.cherry-markdown.theme__dark figure svg:not(.echarts-svg) rect,
+.cherry-markdown.theme__dark figure svg:not(.echarts-svg) line {
+  stroke: var(--oc-yellow-3) !important;
+}
+
+.cherry-markdown.theme__dark figure svg:not(.echarts-svg) text {
+  fill: var(--oc-yellow-6) !important;
+  stroke: none !important;
+}
+
+.cherry-markdown.theme__dark figure svg:not(.echarts-svg) tspan {
+  fill: var(--oc-yellow-6) !important;
+}
+
+.cherry-markdown.theme__dark figure svg:not(.echarts-svg) circle {
+  fill: var(--oc-violet-0) !important;
+}
+
+.cherry-markdown.theme__dark figure svg:not(.echarts-svg) circle.state-start {
+  fill: var(--oc-yellow-6) !important;
+}
+
 .cherry-markdown.theme__dark {
   /* ========== Panel 相关变量 ========== */
   --panel-border-radius: 16px;
@@ -3026,24 +4020,17 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   --panel-success-title-color: var(--oc-green-2);
   --panel-success-body-bg: linear-gradient(145deg, rgba(34, 197, 94, 0.05) 0%, rgba(16, 185, 129, 0.05) 100%);
   --panel-success-body-color: var(--oc-green-3);
-}
-.cherry-markdown.theme__dark figure svg:not(.echarts-svg) path,
-.cherry-markdown.theme__dark figure svg:not(.echarts-svg) rect,
-.cherry-markdown.theme__dark figure svg:not(.echarts-svg) line {
-  stroke: var(--oc-yellow-3) !important;
-}
-.cherry-markdown.theme__dark figure svg:not(.echarts-svg) text {
-  fill: var(--oc-yellow-6) !important;
-  stroke: none !important;
-}
-.cherry-markdown.theme__dark figure svg:not(.echarts-svg) tspan {
-  fill: var(--oc-yellow-6) !important;
-}
-.cherry-markdown.theme__dark figure svg:not(.echarts-svg) circle {
-  fill: var(--oc-violet-0) !important;
-}
-.cherry-markdown.theme__dark figure svg:not(.echarts-svg) circle.state-start {
-  fill: var(--oc-yellow-6) !important;
+  /* ========== GFM Alerts 相关变量覆盖（暗色模式下提升对比度） ========== */
+  --alert-note-color: var(--oc-blue-3);
+  --alert-note-bg: rgba(59, 130, 246, 0.1);
+  --alert-tip-color: var(--oc-green-3);
+  --alert-tip-bg: rgba(34, 197, 94, 0.1);
+  --alert-important-color: var(--oc-violet-3);
+  --alert-important-bg: rgba(139, 92, 246, 0.1);
+  --alert-warning-color: var(--oc-yellow-3);
+  --alert-warning-bg: rgba(234, 179, 8, 0.1);
+  --alert-caution-color: var(--oc-red-3);
+  --alert-caution-bg: rgba(239, 68, 68, 0.1);
 }
 
 /*
@@ -3071,6 +4058,7 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   --dropdown-radius: var(--radius-xl);
   --dropdown-padding: var(--spacing-xs) 0;
   --dropdown-item-hover-bg: var(--toolbar-btn-hover-bg);
+  --dropdown-item-hover-color: var(--toolbar-btn-hover-color);
   --dropdown-item-color: var(--toolbar-btn-color);
   /* ========== 编辑器相关变量 ========== */
   --editor-header-color: var(--primary-color);
@@ -3078,11 +4066,12 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   --editor-comment-color: #A8A8A9;
   --editor-quote-color: var(--oc-gray-8);
   --editor-link-color: var(--oc-blue-4);
-  --editor-url-bg-color: none;
+  --editor-url-color: none;
   --editor-v2-color: var(--oc-gray-8);
   --editor-v3-color: var(--primary-color);
   --editor-keyword-color: var(--oc-blue-4);
   --editor-selection-bg: #636e87;
+  --editor-active-line-bg: rgba(99, 110, 135, 0.2);
   /* ========== Markdown 相关变量 ========== */
   --md-heading-color: var(--primary-color);
   --md-paragraph-color: var(--base-font-color);
@@ -3099,7 +4088,7 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   --md-toc-bg: #2A2F3B;
   --md-toc-title-color: var(--primary-color);
   --md-toc-link-color: var(--primary-color);
-  --md-toc-indicator-color: var(--primary-color);
+  --md-toc-indicator-color: var(--secondary-color);
   --md-toc-link-hover-color: var(--secondary-color);
   --md-toc-link-hover-bg: var(--primary-color);
   --md-toc-indicator-hover-color: var(--primary-color);
@@ -3112,6 +4101,9 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   --accordion-body-bg: #2A2F3B;
   --accordion-body-border: var(--oc-blue-5);
   --accordion-body-color: var(--base-font-color);
+  /* ========== Mermaid 工具栏变量覆盖 ========== */
+  --mermaid-toolbar-slider-bg: rgba(255, 255, 255, 0.15);
+  --mermaid-toolbar-tab-active-color: #fff;
   /* ========== 其余单个组件 ========== */
   --drag-border-color: #3a4453;
   /* ========== Panel 相关变量 ========== */
@@ -3174,16 +4166,20 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
 .cherry-markdown.theme__abyss figure svg:not(.echarts-svg) line {
   stroke: var(--primary-color) !important;
 }
+
 .cherry-markdown.theme__abyss figure svg:not(.echarts-svg) text {
   fill: var(--primary-color) !important;
   stroke: none !important;
 }
+
 .cherry-markdown.theme__abyss figure svg:not(.echarts-svg) tspan {
   fill: var(--primary-color) !important;
 }
+
 .cherry-markdown.theme__abyss figure svg:not(.echarts-svg) circle {
   fill: var(--oc-violet-0) !important;
 }
+
 .cherry-markdown.theme__abyss figure svg:not(.echarts-svg) circle.state-start {
   fill: var(--oc-white) !important;
 }
@@ -3206,17 +4202,20 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   --toolbar-btn-hover-color: var(--secondary-color);
   --toolbar-btn-active-bg:var(--oc-green-7);
   --toolbar-split-color: var(--oc-green-8);
+  --dropdown-item-hover-bg: var(--toolbar-btn-hover-bg);
+  --dropdown-item-hover-color: var(--toolbar-btn-hover-color);
   /* ========== 编辑器相关变量 ========== */
   --editor-header-color: var(--oc-green-7);
   --editor-string-color: var(--oc-green-6);
   --editor-comment-color: var(--oc-green-6);
   --editor-quote-color: var(--primary-color);
   --editor-link-color: var(--oc-green-6);
-  --editor-url-bg-color: var(--secondary-color);
+  --editor-url-color: var(--secondary-color);
   --editor-v2-color: var(--primary-color);
   --editor-v3-color: var(--oc-green-7);
   --editor-keyword-color: var(--oc-green-6);
   --editor-selection-bg: var(--oc-green-2);
+  --editor-active-line-bg: rgba(235, 251, 238, 0.4);
   /* ========== 预览器相关变量 ========== */
   --previewer-mobile-bg: var(--oc-white);
   /* ========== Markdown 相关变量 ========== */
@@ -3321,17 +4320,20 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   --toolbar-btn-active-bg: var(--oc-pink-7);
   --toolbar-split-color: var(--oc-pink-8);
   --dropdown-bg: var(--oc-white);
+  --dropdown-item-hover-bg: var(--toolbar-btn-hover-bg);
+  --dropdown-item-hover-color: var(--toolbar-btn-hover-color);
   /* ========== 编辑器相关变量 ========== */
   --editor-header-color: var(--primary-color);
   --editor-string-color: var(--oc-pink-5);
   --editor-comment-color: var(--oc-pink-5);
   --editor-quote-color: var(--oc-pink-9);
   --editor-link-color: var(--oc-pink-5);
-  --editor-url-bg-color: var(--oc-pink-1);
+  --editor-url-color: var(--oc-pink-1);
   --editor-v2-color: var(--oc-pink-9);
   --editor-v3-color: var(--primary-color);
   --editor-keyword-color: var(--oc-pink-5);
   --editor-selection-bg: var(--oc-pink-2);
+  --editor-active-line-bg: #fcc2d733;
   /* ========== Markdown 相关变量 ========== */
   --md-heading-color: var(--primary-color);
   --md-paragraph-color: var(--oc-pink-9);
@@ -3439,7 +4441,7 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   --md-paragraph-color: var(--oc-gray-7);
   --md-link-color: var(--oc-blue-4);
   --md-link-hover-color: var(--oc-blue-4);
-  --md-inline-code-color: var(--oc-red-7);
+  --md-inline-code-color: var(--oc-gray-8);
   --md-inline-code-bg: var(--oc-gray-2);
   --md-blockquote-bg: rgba(134, 142, 150, 0.05);
   --md-hr-border: var(--oc-gray-3);
@@ -3450,258 +4452,275 @@ div[data-code-wrap=wrap] div[data-type=codeBlock] code[class*=language-] {
   --accordion-summary-hover-bg: var(--oc-gray-3);
   --accordion-summary-bg: var(--oc-gray-2);
   --accordion-summary-color: var(--oc-gray-7);
-  --editor-url-bg-color: var(--oc-gray-2);
+  --dropdown-item-hover-bg: var(--oc-gray-2);
+  --dropdown-item-hover-color: var(--oc-gray-8);
+  --editor-url-color: var(--oc-gray-2);
+  --editor-active-line-bg: rgba(241, 243, 245, 0.4);
   --accordion-shadow: none;
 }
 
 /*
- * 淡雅主题
+ * Bear-inspired theme — warm, minimal, content-focused
  */
 .cherry.theme__violet {
   /* ========== 基础色彩变量覆盖 ========== */
-  --primary-color: var(--oc-violet-9);
-  --secondary-color: var(--oc-violet-0);
-  --base-font-color: var(--primary-color);
-  --base-editor-bg: var(--oc-white);
-  --base-previewer-bg: var(--oc-white);
-  --base-border-color: var(--oc-violet-8);
+  --primary-color: #c05040;
+  --secondary-color: #faf6f0;
+  --base-font-color: #3b3330;
+  --base-editor-bg: #faf6f0;
+  --base-previewer-bg: #faf6f0;
+  --base-border-color: #e0d6cc;
   /* ========== 工具栏相关变量 ========== */
-  --toolbar-bg: var(--oc-white);
-  --toolbar-btn-color: var(--primary-color);
-  --toolbar-btn-hover-bg: var(--oc-violet-5);
-  --toolbar-btn-hover-color: var(--oc-violet-0);
-  --toolbar-btn-active-bg: var(--oc-violet-7);
-  --toolbar-split-color: var(--oc-violet-8);
+  --toolbar-bg: #f5efe7;
+  --toolbar-btn-color: #6b5e55;
+  --toolbar-btn-hover-bg: #ebe3d9;
+  --toolbar-btn-hover-color: var(--primary-color);
+  --toolbar-btn-active-bg: #e0d6cc;
+  --toolbar-split-color: #e0d6cc;
+  --dropdown-item-hover-bg: #ebe3d9;
+  --dropdown-item-hover-color: var(--primary-color);
   /* ========== 编辑器相关变量 ========== */
-  --editor-header-color: var(--oc-violet-7);
-  --editor-string-color: var(--oc-violet-6);
-  --editor-comment-color: var(--oc-violet-6);
-  --editor-quote-color: var(--primary-color);
-  --editor-link-color: var(--oc-violet-6);
-  --editor-url-bg-color: var(--oc-violet-0);
-  --editor-v2-color: var(--primary-color);
-  --editor-v3-color: var(--oc-violet-7);
-  --editor-keyword-color: var(--oc-violet-6);
-  --editor-selection-bg: var(--oc-violet-2);
+  --editor-header-color: var(--primary-color);
+  --editor-string-color: #8a6d3b;
+  --editor-comment-color: #a89a8c;
+  --editor-quote-color: #8a7968;
+  --editor-link-color: #b85a4e;
+  --editor-url-color: #a89a8c;
+  --editor-v2-color: #3b3330;
+  --editor-v3-color: var(--primary-color);
+  --editor-keyword-color: #8a6d3b;
+  --editor-selection-bg: #e8d8c8;
+  --editor-active-line-bg: rgba(224, 214, 204, 0.4);
   /* ========== Markdown 相关变量 ========== */
-  --md-heading-color: var(--oc-violet-7);
-  --md-paragraph-color: var(--primary-color);
-  --md-link-color: var(--oc-violet-6);
-  --md-link-hover-color: var(--oc-violet-7);
-  --md-inline-code-color: var(--oc-violet-6);
-  --md-inline-code-bg: var(--oc-violet-1);
-  --md-blockquote-bg: var(--oc-violet-1);
-  --md-hr-border: var(--oc-violet-8);
+  --md-heading-color: #3b3330;
+  --md-paragraph-color: #3b3330;
+  --md-link-color: var(--primary-color);
+  --md-link-hover-color: #a03828;
+  --md-inline-code-color: #302b29;
+  --md-inline-code-bg: #f0e8de;
+  --md-blockquote-bg: #f0e8de;
+  --md-blockquote-border: #d4c4b0;
+  --md-blockquote-color: #8a7968;
+  --md-hr-border: #e0d6cc;
   /* ========== table 相关变量 ========== */
-  --md-table-border: var(--oc-violet-8);
+  --md-table-border: #e0d6cc;
   --md-table-drag-border-bg: var(--primary-color);
-  --md-table-sort-active-bg: var(--oc-violet-2);
+  --md-table-sort-active-bg: #ebe3d9;
   /* ========== Panel 相关变量 ========== */
-  --panel-border-radius: 4px;
-  --panel-bg: var(--oc-white);
-  --panel-border: 1px solid var(--oc-gray-2);
-  --panel-box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  --panel-title-bg: var(--oc-gray-1);
-  --panel-title-color: var(--oc-gray-8);
-  --panel-title-border-radius: 2px 2px 0 0;
-  --panel-title-border-bottom: 1px solid var(--oc-gray-3);
-  --panel-body-bg: var(--oc-white);
-  --panel-body-color: var(--oc-gray-8);
-  --panel-body-border-radius: 0 0 2px 2px;
+  --panel-border-radius: 6px;
+  --panel-bg: #f5efe7;
+  --panel-border: 1px solid #e0d6cc;
+  --panel-box-shadow: none;
+  --panel-title-bg: #ebe3d9;
+  --panel-title-color: #3b3330;
+  --panel-title-border-radius: 6px 6px 0 0;
+  --panel-title-border-bottom: 1px solid #e0d6cc;
+  --panel-body-bg: #f5efe7;
+  --panel-body-color: #3b3330;
+  --panel-body-border-radius: 0 0 6px 6px;
   /* Primary Panel */
-  --panel-primary-border-color: var(--oc-blue-5);
-  --panel-primary-title-bg: var(--oc-blue-1);
-  --panel-primary-title-color: var(--oc-blue-8);
-  --panel-primary-title-border-bottom: 1px solid var(--oc-blue-3);
-  --panel-primary-body-bg: var(--oc-blue-0);
-  --panel-primary-body-color: var(--oc-blue-9);
+  --panel-primary-border-color: #c8a882;
+  --panel-primary-title-bg: #f0e0cc;
+  --panel-primary-title-color: #6b4c30;
+  --panel-primary-title-border-bottom: 1px solid #d4c4b0;
+  --panel-primary-body-bg: #faf2e8;
+  --panel-primary-body-color: #5a4030;
   /* Info Panel */
-  --panel-info-border-color: var(--oc-cyan-5);
-  --panel-info-title-bg: var(--oc-cyan-1);
-  --panel-info-title-color: var(--oc-cyan-8);
-  --panel-info-title-border-bottom: 1px solid var(--oc-cyan-3);
-  --panel-info-body-bg: var(--oc-cyan-0);
-  --panel-info-body-color: var(--oc-cyan-9);
+  --panel-info-border-color: #8cb8c8;
+  --panel-info-title-bg: #e0f0f4;
+  --panel-info-title-color: #3a6878;
+  --panel-info-title-border-bottom: 1px solid #b8d8e4;
+  --panel-info-body-bg: #f0f8fa;
+  --panel-info-body-color: #3a6878;
   /* Warning Panel */
-  --panel-warning-border-color: var(--oc-yellow-5);
-  --panel-warning-title-bg: var(--oc-yellow-1);
-  --panel-warning-title-color: var(--oc-yellow-8);
-  --panel-warning-title-border-bottom: 1px solid var(--oc-yellow-3);
-  --panel-warning-body-bg: var(--oc-yellow-0);
-  --panel-warning-body-color: var(--oc-yellow-9);
+  --panel-warning-border-color: #d4b06a;
+  --panel-warning-title-bg: #faf0d8;
+  --panel-warning-title-color: #7a5c20;
+  --panel-warning-title-border-bottom: 1px solid #e8d4a0;
+  --panel-warning-body-bg: #fdf8ee;
+  --panel-warning-body-color: #7a5c20;
   /* Danger Panel */
-  --panel-danger-border-color: var(--oc-red-5);
-  --panel-danger-title-bg: var(--oc-red-1);
-  --panel-danger-title-color: var(--oc-red-8);
-  --panel-danger-title-border-bottom: 1px solid var(--oc-red-3);
-  --panel-danger-body-bg: var(--oc-red-0);
-  --panel-danger-body-color: var(--oc-red-9);
+  --panel-danger-border-color: #d08070;
+  --panel-danger-title-bg: #fae8e4;
+  --panel-danger-title-color: #8a3828;
+  --panel-danger-title-border-bottom: 1px solid #e4c0b8;
+  --panel-danger-body-bg: #fdf4f2;
+  --panel-danger-body-color: #8a3828;
   /* Success Panel */
-  --panel-success-border-color: var(--oc-green-5);
-  --panel-success-title-bg: var(--oc-green-1);
-  --panel-success-title-color: var(--oc-green-8);
-  --panel-success-title-border-bottom: 1px solid var(--oc-green-3);
-  --panel-success-body-bg: var(--oc-green-0);
-  --panel-success-body-color: var(--oc-green-9);
-  --md-toc-bg: var(--oc-violet-0);
-  --md-toc-indicator-color: var(--oc-violet-1);
-  --md-toc-link-hover-bg: var(--oc-violet-1);
-  --md-toc-link-active-bg: var(--oc-violet-2);
+  --panel-success-border-color: #88b888;
+  --panel-success-title-bg: #e4f0e4;
+  --panel-success-title-color: #3a6838;
+  --panel-success-title-border-bottom: 1px solid #b8d4b8;
+  --panel-success-body-bg: #f2f8f2;
+  --panel-success-body-color: #3a6838;
+  --md-toc-bg: #f5efe7;
+  --md-toc-border-color: #e0d6cc;
+  --md-toc-indicator-color: #e0d6cc;
+  --md-toc-link-hover-bg: #ebe3d9;
+  --md-toc-link-active-bg: #e0d6cc;
   /* ========== 手风琴组件变量覆盖 ========== */
-  --accordion-bg: var(--oc-violet-0);
-  --accordion-border: var(--oc-violet-2);
-  --accordion-summary-bg: var(--oc-violet-6);
-  --accordion-summary-hover-bg: var(--oc-violet-5);
-  --accordion-body-bg: var(--oc-violet-0);
-  --accordion-body-border: var(--oc-violet-1);
-  --accordion-body-color: var(--primary-color);
+  --accordion-bg: #f5efe7;
+  --accordion-border: #e0d6cc;
+  --accordion-summary-bg: #c05040;
+  --accordion-summary-hover-bg: #a84438;
+  --accordion-body-bg: #f5efe7;
+  --accordion-body-border: #ebe3d9;
+  --accordion-body-color: #3b3330;
 }
 
 /** 预览区域样式 */
-.cherry-markdown.theme__violet h1,
-.cherry-markdown.theme__violet h2,
-.cherry-markdown.theme__violet h3,
-.cherry-markdown.theme__violet h4,
-.cherry-markdown.theme__violet h5 {
-  text-align: center;
-  margin-bottom: 35px;
+.cherry-markdown.theme__violet h1 {
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e0d6cc;
+  margin-bottom: 24px;
 }
 
 /*
- * 清幽主题
+ * Editary-inspired theme — professional writing, forest-green accent, paper-like
  */
 .cherry.theme__blue {
   /* ========== 基础色彩变量覆盖 ========== */
-  --primary-color: var(--oc-indigo-6);
-  --secondary-color: var(--oc-violet-0);
-  --base-font-color: var(--oc-indigo-8);
-  --base-editor-bg: var(--oc-violet-0);
-  --base-previewer-bg: var(--oc-violet-0);
-  --base-border-color: var(--oc-indigo-4);
+  --primary-color: #2b7a4b;
+  --secondary-color: #f4f8f6;
+  --base-font-color: #1a1a1a;
+  --base-editor-bg: #fbfbfa;
+  --base-previewer-bg: #fbfbfa;
+  --base-border-color: #e2e2e0;
   /* ========== 工具栏相关变量 ========== */
-  --toolbar-bg: var(--oc-violet-1);
-  --toolbar-btn-color: var(--oc-indigo-7);
-  --toolbar-btn-hover-bg: var(--oc-violet-3);
-  --toolbar-btn-hover-color: var(--oc-white);
-  --toolbar-btn-active-bg:var(--oc-blue-5);
-  --toolbar-split-color: var(--oc-indigo-4);
-  --dropdown-bg: var(--oc-white);
+  --toolbar-bg: #fbfbfa;
+  --toolbar-btn-color: #4a4a48;
+  --toolbar-btn-hover-bg: #eef2f0;
+  --toolbar-btn-hover-color: var(--primary-color);
+  --toolbar-btn-active-bg: #e2e2e0;
+  --toolbar-split-color: #e2e2e0;
+  --dropdown-bg: #ffffff;
+  --dropdown-item-hover-bg: #eef2f0;
+  --dropdown-item-hover-color: var(--primary-color);
   /* ========== 编辑器相关变量 ========== */
   --editor-header-color: var(--primary-color);
-  --editor-string-color: var(--oc-indigo-5);
-  --editor-comment-color: var(--oc-indigo-5);
-  --editor-quote-color: var(--oc-indigo-8);
-  --editor-link-color: var(--oc-indigo-5);
-  --editor-url-bg-color: var(--oc-violet-1);
-  --editor-v2-color: var(--oc-indigo-8);
+  --editor-string-color: #2b7a4b;
+  --editor-comment-color: #9c9c9a;
+  --editor-quote-color: #5a5a58;
+  --editor-link-color: #1a6b8a;
+  --editor-url-color: rgba(43, 122, 75, 0.1);
+  --editor-v2-color: #1a1a1a;
   --editor-v3-color: var(--primary-color);
-  --editor-keyword-color: var(--oc-indigo-5);
-  --editor-selection-bg: var(--oc-violet-2);
+  --editor-keyword-color: #1a6b8a;
+  --editor-selection-bg: #c8e6d4;
+  --editor-active-line-bg: rgba(43, 122, 75, 0.05);
   /* ========== Markdown 相关变量 ========== */
-  --md-heading-color: var(--primary-color);
-  --md-paragraph-color: var(--oc-indigo-8);
-  --md-link-color: var(--oc-indigo-5);
+  --md-heading-color: #1a1a1a;
+  --md-paragraph-color: #1a1a1a;
+  --md-link-color: #1a6b8a;
   --md-link-hover-color: var(--primary-color);
-  --md-inline-code-color: var(--oc-indigo-5);
-  --md-inline-code-bg: var(--oc-violet-1);
-  --md-blockquote-bg: var(--oc-violet-1);
-  --md-hr-border: var(--oc-indigo-4);
+  --md-inline-code-color: #121212;
+  --md-inline-code-bg: #f2f2f0;
+  --md-blockquote-bg: #f7f9f8;
+  --md-blockquote-border: #2b7a4b;
+  --md-blockquote-color: #5a5a58;
+  --md-hr-border: #e2e2e0;
   /* ========== table 相关变量 ========== */
-  --md-table-border: var(--oc-blue-5);
-  --md-table-add-border: var(--oc-blue-9);
-  --md-table-delete-bg: var(--oc-violet-1);
-  --md-table-sort-active-bg: var(--oc-blue-5);
-  --md-table-sort-border: var(--oc-indigo-4);
-  /* ========== table 相关变量 ========== */
-  --md-table-border: var(--oc-blue-5);
+  --md-table-border: #e2e2e0;
   --md-table-drag-border-bg: var(--primary-color);
-  --md-table-sort-active-bg: rgba(184, 134, 253, 0.4);
-  --md-paragraph-highlight-line-bg: var(--oc-violet-1);
+  --md-table-sort-active-bg: rgba(43, 122, 75, 0.1);
+  --md-paragraph-highlight-line-bg: #f4f8f6;
   /* ========== Panel 相关变量 ========== */
-  --panel-border-radius: 0;
-  --panel-bg: transparent;
-  --panel-border: none;
+  --panel-border-radius: 4px;
+  --panel-bg: #f7f9f8;
+  --panel-border: 1px solid #e2e2e0;
   --panel-box-shadow: none;
-  --panel-title-bg: transparent;
-  --panel-title-color: inherit;
-  --panel-body-bg: transparent;
-  --panel-body-color: inherit;
+  --panel-title-bg: #eef2f0;
+  --panel-title-color: #1a1a1a;
+  --panel-title-border-radius: 4px 4px 0 0;
+  --panel-title-border-bottom: 1px solid #e2e2e0;
+  --panel-body-bg: #fbfbfa;
+  --panel-body-color: #1a1a1a;
+  --panel-body-border-radius: 0 0 4px 4px;
   /* Primary Panel */
-  --panel-primary-border: none;
-  --panel-primary-border-color: transparent;
-  --panel-primary-title-bg: transparent;
-  --panel-primary-bg: transparent;
-  --panel-primary-title-color: var(--oc-blue-7);
-  --panel-primary-body-color: inherit;
+  --panel-primary-bg: rgba(43, 122, 75, 0.05);
+  --panel-primary-border-color: #2b7a4b;
+  --panel-primary-title-bg: rgba(43, 122, 75, 0.1);
+  --panel-primary-title-color: #1a5a38;
+  --panel-primary-body-bg: rgba(43, 122, 75, 0.03);
+  --panel-primary-body-color: #1a1a1a;
   /* Info Panel */
-  --panel-info-border: none;
-  --panel-info-border-color: transparent;
-  --panel-info-title-bg: transparent;
-  --panel-info-bg: transparent;
-  --panel-info-title-color: var(--oc-cyan-7);
-  --panel-info-body-color: inherit;
+  --panel-info-bg: rgba(26, 107, 138, 0.05);
+  --panel-info-border-color: #1a6b8a;
+  --panel-info-title-bg: rgba(26, 107, 138, 0.1);
+  --panel-info-title-color: #145570;
+  --panel-info-body-bg: rgba(26, 107, 138, 0.03);
+  --panel-info-body-color: #1a1a1a;
   /* Warning Panel */
-  --panel-warning-border: none;
-  --panel-warning-border-color: transparent;
-  --panel-warning-title-bg: transparent;
-  --panel-warning-bg: transparent;
-  --panel-warning-title-color: var(--oc-yellow-7);
-  --panel-warning-body-color: inherit;
+  --panel-warning-bg: rgba(196, 152, 42, 0.05);
+  --panel-warning-border-color: #c4982a;
+  --panel-warning-title-bg: rgba(196, 152, 42, 0.1);
+  --panel-warning-title-color: #8a6a18;
+  --panel-warning-body-bg: rgba(196, 152, 42, 0.03);
+  --panel-warning-body-color: #1a1a1a;
   /* Danger Panel */
-  --panel-danger-border: none;
-  --panel-danger-border-color: transparent;
-  --panel-danger-title-bg: transparent;
-  --panel-danger-bg: transparent;
-  --panel-danger-title-color: var(--oc-pink-7);
-  --panel-danger-body-color: inherit;
+  --panel-danger-bg: rgba(199, 37, 78, 0.05);
+  --panel-danger-border-color: #c7254e;
+  --panel-danger-title-bg: rgba(199, 37, 78, 0.1);
+  --panel-danger-title-color: #9a1a3a;
+  --panel-danger-body-bg: rgba(199, 37, 78, 0.03);
+  --panel-danger-body-color: #1a1a1a;
   /* Success Panel */
-  --panel-success-border: none;
-  --panel-success-border-color: transparent;
-  --panel-success-title-bg: transparent;
-  --panel-success-bg: transparent;
-  --panel-success-title-color: var(--oc-teal-7);
-  --panel-success-body-color: inherit;
-  --md-toc-bg: var(--oc-white);
-  --md-toc-border-color: var(--base-border-color);
-  --md-toc-indicator-color: var(--oc-indigo-1);
-  --md-toc-link-hover-bg: var(--oc-violet-0);
-  --md-toc-link-active-bg: var(--oc-violet-1);
+  --panel-success-bg: rgba(43, 122, 75, 0.05);
+  --panel-success-border-color: #2b7a4b;
+  --panel-success-title-bg: rgba(43, 122, 75, 0.1);
+  --panel-success-title-color: #1a5a38;
+  --panel-success-body-bg: rgba(43, 122, 75, 0.03);
+  --panel-success-body-color: #1a1a1a;
+  --md-toc-bg: #f7f9f8;
+  --md-toc-border-color: #e2e2e0;
+  --md-toc-indicator-color: #d0d0ce;
+  --md-toc-link-hover-bg: #eef2f0;
+  --md-toc-link-active-bg: #e2e8e5;
   /* ========== 手风琴组件变量覆盖 ========== */
-  --accordion-bg: var(--oc-violet-0);
-  --accordion-border: var(--oc-indigo-2);
-  --accordion-summary-bg: var(--oc-indigo-6);
-  --accordion-summary-hover-bg: var(--oc-indigo-5);
-  --accordion-body-bg: var(--oc-violet-0);
-  --accordion-body-border: var(--oc-indigo-1);
-  --accordion-body-color: var(--oc-indigo-8);
+  --accordion-bg: #f7f9f8;
+  --accordion-border: #e2e2e0;
+  --accordion-summary-bg: #2b7a4b;
+  --accordion-summary-hover-bg: #236640;
+  --accordion-body-bg: #fbfbfa;
+  --accordion-body-border: #eef2f0;
+  --accordion-body-color: #1a1a1a;
+}
+
+.cherry.theme__blue .cherry-toolbar {
+  box-shadow: none;
 }
 
 /** 预览区域样式 */
 .cherry-markdown.theme__blue {
-  /** Blue主题特殊的panel样式 - 使用左边框 */
+  /** Editary-style: h1 with bottom border for clear section separation */
 }
-.cherry-markdown.theme__blue h1,
-.cherry-markdown.theme__blue h2,
-.cherry-markdown.theme__blue h3,
-.cherry-markdown.theme__blue h4,
-.cherry-markdown.theme__blue h5 {
-  text-align: center;
-  border-bottom: 1px dashed var(--md-hr-border);
-  padding-bottom: 15px;
-  margin-bottom: 25px;
+
+.cherry-markdown.theme__blue h1 {
+  padding-bottom: 10px;
+  border-bottom: 2px solid #e2e2e0;
+  margin-bottom: 24px;
 }
+
+.cherry-markdown.theme__blue {
+  /** Editary-style: left-border panels for structured callouts */
+}
+
 .cherry-markdown.theme__blue .cherry-panel__primary {
-  border-left: 4px solid var(--oc-blue-6);
+  border-left: 3px solid #2b7a4b;
 }
+
 .cherry-markdown.theme__blue .cherry-panel__info {
-  border-left: 4px solid var(--oc-cyan-6);
+  border-left: 3px solid #1a6b8a;
 }
+
 .cherry-markdown.theme__blue .cherry-panel__warning {
-  border-left: 4px solid var(--oc-yellow-6);
+  border-left: 3px solid #c4982a;
 }
+
 .cherry-markdown.theme__blue .cherry-panel__danger {
-  border-left: 4px solid var(--oc-pink-6);
+  border-left: 3px solid #c7254e;
 }
+
 .cherry-markdown.theme__blue .cherry-panel__success {
-  border-left: 4px solid var(--oc-teal-6);
+  border-left: 3px solid #2b7a4b;
 }

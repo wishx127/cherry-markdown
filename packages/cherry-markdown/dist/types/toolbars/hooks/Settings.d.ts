@@ -15,6 +15,7 @@ export default class Settings extends MenuBase {
             aliasName: string;
         };
     };
+    getClassicBr(): any;
     /**
      * 获取子菜单数组
      * @returns {Array} 返回子菜单
@@ -58,5 +59,5 @@ export default class Settings extends MenuBase {
      */
     toggleToolbar(): void;
 }
-import MenuBase from "@/toolbars/MenuBase";
-import ShortcutKeyConfigPanel from "@/toolbars/ShortcutKeyConfigPanel";
+import MenuBase from '../MenuBase.js';
+import ShortcutKeyConfigPanel from '../ShortcutKeyConfigPanel.js';

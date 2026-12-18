@@ -7,10 +7,17 @@
  */
 export default class TapdHtmlTagPlugin extends ParagraphBase {
     constructor();
-    makeHtml(html: any, sentenceMakeFunc: any): any;
+    /** @param {string} html */
+    makeHtml(html: string, sentenceMakeFunc?: (md: any) => {
+        sign: string;
+        html: any;
+    }): string;
     rule(): {
+        begin: string;
+        end: string;
+        content: string;
         reg: RegExp;
     };
     _trimScripTag(str: any): any;
 }
-import ParagraphBase from "@/core/ParagraphBase";
+import ParagraphBase from '../../core/ParagraphBase.js';

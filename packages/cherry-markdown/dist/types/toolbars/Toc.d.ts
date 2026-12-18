@@ -12,7 +12,8 @@ export default class Toc {
     position: any;
     cssText: any;
     init(): void;
-    timer: NodeJS.Timeout;
+    onAfterChange: () => void;
+    timer: number;
     getModelFromLocalStorage(): any;
     setModelToLocalStorage(model: any): void;
     drawDom(): void;
@@ -21,8 +22,13 @@ export default class Toc {
     tocListDom: HTMLDivElement;
     tocDom: HTMLDivElement;
     bindClickEvent(): void;
+    onResize: () => void;
+    onScroll: () => void;
+    scrollTarget: any;
+    destroy(): void;
     $switchModel(model?: string): void;
     model: string;
     $getClosestNode(node: any, targetNodeName: any): any;
+    makeHtmlStringToNode(newHtml: any): ChildNode;
     updateTocList(onlyScroll?: boolean): void;
 }

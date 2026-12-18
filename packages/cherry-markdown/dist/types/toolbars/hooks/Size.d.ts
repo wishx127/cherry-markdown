@@ -1,6 +1,6 @@
 export default class Size extends MenuBase {
     subMenuConfig: {
-        name: any;
+        name: string;
         noIcon: boolean;
         onclick: any;
     }[];
@@ -17,7 +17,7 @@ export default class Size extends MenuBase {
         };
     };
     getSubMenuConfig(): {
-        name: any;
+        name: string;
         noIcon: boolean;
         onclick: any;
     }[];
@@ -26,4 +26,4 @@ export default class Size extends MenuBase {
     $getSizeByShortKey(shortKey: any): any;
     onClick(selection: any, shortKey?: string): string;
 }
-import MenuBase from "@/toolbars/MenuBase";
+import MenuBase from '../MenuBase.js';

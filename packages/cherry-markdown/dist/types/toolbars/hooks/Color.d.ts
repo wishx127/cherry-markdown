@@ -44,13 +44,10 @@ export default class Color extends MenuBase {
      */
     buildStyleString(textColor: string | null, bgColor: string | null, text: string): string;
     $testIsShortKey(shortKey: any): boolean;
-    $getTypeAndColor(shortKey: any): boolean | {
-        type: string;
-        color: any;
-    };
+    $getTypeAndColor(shortKey: any): any;
     hideOtherSubMenu(hideAllSubMenu: any): void;
 }
-import MenuBase from "@/toolbars/MenuBase";
+import MenuBase from '../MenuBase.js';
 /**
  * 调色盘
  */
@@ -70,7 +67,7 @@ declare class BubbleColor {
     currentBrightness: number;
     isDragging: string;
     cachedElements: Map<any, any>;
-    recentColors: any;
+    recentColors: any[];
     init(): void;
     dom: HTMLDivElement;
     /**
@@ -194,7 +191,7 @@ declare class BubbleColor {
     /**
      * 获取最近使用的颜色
      */
-    getRecentColors(): any;
+    getRecentColors(): any[];
     /**
      * 保存最近使用的颜色
      */

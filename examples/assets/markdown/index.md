@@ -16,7 +16,11 @@
 - [流式输入模式（AI chart场景）](ai_chat.html){target=_blank}
 - [VIM 编辑模式](vim.html){target=_blank}
 - [应用mermaid version 10版本以上](mermaid.html){target=_blank}
+- [自定义代码块外层容器](custom_codeblock_wrapper.html){target=_blank}
 
+## 配置生成器
+
+[配置生成器](config_helper/index.html){target=_blank}
 
 # Cherry Markdown  { 简明手册 | jiǎn míng shǒu cè }
 
@@ -313,6 +317,59 @@
 
 ---
 
+## GFM Alerts（GitHub 风格提示块）
+
+**说明**
+
+兼容 [GitHub Flavored Markdown Alerts](https://github.com/orgs/community/discussions/16925) 语法。
+在引用（blockquote）首行使用 `[!TYPE]` 标记即可，支持 5 种官方类型：
+
+| 类型 | 语法 | 用途 |
+| :-- | :-- | :-- |
+| `NOTE` | `> [!NOTE]` | 用户应当了解的有用信息 |
+| `TIP` | `> [!TIP]` | 可帮助用户做得更好的建议 |
+| `IMPORTANT` | `> [!IMPORTANT]` | 用户需要了解以达成目标的关键信息 |
+| `WARNING` | `> [!WARNING]` | 用户应留意以避免问题的紧急信息 |
+| `CAUTION` | `> [!CAUTION]` | 某些行为的负面后果提醒 |
+
+> 兼容性：从 GitHub 复制粘贴的 Alerts 内容无需任何改动即可直接渲染；可通过 `engine.syntax.blockquote.gfmAlert = false` 关闭该能力，恢复为普通 blockquote。
+
+```markdown
+> [!NOTE]
+> Useful information that users should know, even when skimming content.
+
+> [!TIP]
+> Helpful advice for doing things better or more easily.
+
+> [!IMPORTANT]
+> Key information users need to know to achieve their goal.
+
+> [!WARNING]
+> Urgent info that needs immediate user attention to avoid problems.
+
+> [!CAUTION]
+> Advises about risks or negative outcomes of certain actions.
+```
+
+**效果**
+
+> [!NOTE]
+> Useful information that users should know, even when skimming content.
+
+> [!TIP]
+> Helpful advice for doing things better or more easily.
+
+> [!IMPORTANT]
+> Key information users need to know to achieve their goal.
+
+> [!WARNING]
+> Urgent info that needs immediate user attention to avoid problems.
+
+> [!CAUTION]
+> Advises about risks or negative outcomes of certain actions.
+
+---
+
 ## 手风琴
 
 **说明**
@@ -336,6 +393,214 @@
 ++ 默认收起
 内容
 +++
+
+---
+
+## 对齐+多列布局+选项卡
+
+**说明**
+使用连续三个冒号`:::`可以声明一段内容的**对齐方式**或**多列布局**。两者共用同一套关键字体系，均依赖对齐语法配置，关闭对齐语法时，本语法失效。
+
+**关键字总览**
+
+| 类别 | 关键字 | 简写 | 说明 |
+| :-- | :-- | :-- | :-- |
+| 对齐方式 | `left`/`center`/`right`/`justify` | `l`/`c`/`r`/`j` | 声明段落对齐方式 |
+| 多列布局 | `cols` | `2cols`/`3cols`（旧语法别名） | 声明多列排版，列数由 `::` 分隔符数量自动推断 |
+| 选项卡 | `tabs` | `t` | 声明选项卡，每个 `::` 分隔块的**首行**作为 tab 标题，其余行作为面板内容 |
+| 列内/面板对齐 | 在 `cols`/`tabs` 后追加对齐关键字 | 同上 | 指定列内/面板内文本对齐（缺省为左对齐） |
+
+```markdown
+::: center
+居中对齐的段落
+可以有多行
+:::
+
+::: right
+右对齐的段落
+:::
+
+::: cols
+第一列内容
+::
+第二列内容
+::
+第三列内容
+::
+第四列内容
+:::
+
+::: cols center
+第一列（居中）
+::
+第二列（居中）
+::
+第三列（居中）
+:::
+```
+
+**效果 - 对齐方式**
+
+::: center
+居中对齐的段落
+可以有多行
+:::
+
+::: right
+右对齐的段落
+:::
+
+::: justify
+两端对齐时，文本会在左右两端同时对齐，中间通过调整字间距填充。适合较长的段落。
+:::
+
+**效果 - 三列 + 居中对齐**
+
+::: cols center
+**江城子・乙卯正月二十日夜记梦**
+【宋・苏轼】
+十年生死两茫茫，不思量，自难忘。
+千里孤坟，无处话凄凉。
+纵使相逢应不识，尘满面，鬓如霜。
+
+夜来幽梦忽还乡，小轩窗，正梳妆。
+相顾无言，惟有泪千行。
+料得年年肠断处，明月夜，短松冈。
+> 1075[^苏轼年龄]年正月，悼亡妻王弗。
+
+::
+**江城子・密州出猎**
+【宋・苏轼】
+老夫聊发少年狂，左牵黄，右擎苍。
+锦帽貂裘，千骑卷平冈。
+为报倾城随太守，亲射虎，看孙郎。
+
+酒酣胸胆尚开张，鬓微霜，又何妨！
+持节云中，何日遣冯唐？
+会挽雕弓如满月，西北望，射天狼。
+> 1075[^苏轼年龄]年冬，祭常山回猎所作，豪放词里程碑。
+
+::
+**水调歌头・明月几时有**
+【宋・苏轼】
+!!gray 丙辰中秋，欢饮达旦，大醉，作此篇，兼怀子由。!!
+
+明月几时有？把酒问青天。
+不知天上宫阙，今夕是何年。
+我欲乘风归去，又恐琼楼玉宇，高处不胜寒。
+起舞弄清影，何似在人间。
+
+转朱阁，低绮户，照无眠。
+不应有恨，何事长向别时圆？
+人有悲欢离合，月有阴晴圆缺，此事古难全。
+但愿人长久，千里共婵娟。
+> 1076[^苏轼年龄]年中秋，密州（今山东诸城）知州任上
+
+:::
+
+[^苏轼年龄]: 苏轼（1037 年 1 月 8 日－1101 年 8 月 24 日）
+1075年，38岁
+1076年，39岁
+
+**选项卡（Tabs）**
+
+使用 `::: tabs` 可以生成一组选项卡，点击顶部标签即可切换到对应的面板。语法与 `timeline` 一致：使用行首的 `::` 作为每个 tab 的起始标记，**`::` 后同一行的内容作为标签标题**，其后（缩进）行作为该 tab 面板的内容。默认展示第一个 tab。
+
+在 `tabs` 后追加 `left/center/right/justify` 关键字（或简写 `l`/`c`/`r`/`j`）可以指定**面板内容**的对齐方式（标签栏始终按顺序左侧排布，不受此影响）。
+
+**效果**
+
+::: tabs
+:: 说明
+这是第一个选项卡，默认会被选中。
+
+- 支持任意 Markdown 语法
+- 例如列表、加粗、行内代码 `code` 等
+
+:: 用法
+点击顶部的**标签**即可切换到当前 tab。
+
+```javascript
+console.log('CSS-only tabs, 无需 JavaScript');
+```
+
+:: 提示
+在 `tabs` 后追加 `center` 可以让面板内容整体居中。
+:: 代码
+
+````markdown
+::: tabs
+:: 说明
+这是第一个选项卡，默认会被选中。
+- 支持任意 Markdown 语法
+- 例如列表、加粗、行内代码 `code` 等
+
+:: 用法
+点击顶部的**标签**即可切换到当前 tab。
+
+```javascript
+console.log('CSS-only tabs, 无需 JavaScript');
+```
+:: 提示
+在 `tabs` 后追加 `center` 可以让面板内容整体居中。
+:::
+````
+
+:::
+
+---
+
+## 时间线
+
+**说明**
+使用连续三个冒号`:::`加关键字`timeline`来声明一个时间线容器，内部使用独占一行的`::`分隔每一个节点，每个节点的首行为`[状态] 日期 标题`，其后为描述内容。
+
+**注意**
+由于时间线的语法局限，时间线内!!red 不支持!!信息面板、手风琴等语法。
+
+支持的状态修饰符：
+
+- `[done]` 已完成（也可写作 `[x]`、`[✓]`）
+- `[doing]` 进行中（也可写作 `[~]`、`[…]`）
+- `[todo]` 待办（默认，也可写作 `[ ]`、`[]`）
+- `[milestone]` 里程碑（也可写作 `[*]`、`[★]`）
+- `[error]` 异常（也可写作 `[!]`、`[×]`）
+
+**效果**
+:::timeline Cherry Markdown 发展历程
+:: [milestone] 2021-07 项目开源
+  Cherry Markdown 正式在 GitHub 开源，加入腾讯开源家族
+:: [done] 2024-05 支持流式增量渲染
+  提供专为AI Chat流式输出渲染的[包](https://github.com/Tencent/cherry-markdown/wiki/%E6%9E%84%E5%BB%BA%E4%BA%A7%E7%89%A9%E4%BB%8B%E7%BB%8D){target=_blank}
+  可在流式输出过程中保持**稳定**、**流畅**、**高效**的增量渲染，可在[这里](https://tencent.github.io/cherry-markdown/examples/ai_chat.html){target=_blank}体验
+:: [done] 2026-07 客户端[V0.4.0](https://github.com/Tencent/cherry-markdown/releases/tag/%40cherry-markdown%2Fclient%400.4.0){target=_blank}发布
+  增加专注模式
+  增加图片大图预览
+  支持图床配置
+:: [doing] 持续迭代·markdown编辑器
+
+- 丰富语法生态
+- 持续修复社区反馈
+- 探索WYSIWYG所见即所得模式
+
+:: [doing] 持续迭代·客户端
+
+- 完善历史版本管理
+- 支持多标签页与配置
+- 打通"发布到..."生态集成并完善导出功能
+
+:: [error] VSCode插件
+
+- 对齐主仓语法能力
+- 优化预览与编辑联动
+
+:: [todo] 拥抱社区
+  欢迎贡献你的想法
+:: [todo] 更多AI能力接入
+  探索AI辅助写作、智能语法补全、内容摘要生成等能力，让Markdown编辑更智能
+:: [todo] 完善多端生态
+  持续优化VSCode插件、客户端、Web端体验
+:::
 
 ---
 
@@ -500,6 +765,8 @@ $$
 - 对于散点图，可以选择使用 `cherry:mapping` 键名指定数据列与视觉维度的对应关系，例如 `{"x": "横坐标", "y": "纵坐标"}`
 - 目前支持的通用配置为 `title`
 
+### 折线图
+::: 2cols  
 **示例（折线图）**
 ```markdown
 | :line:{"title": "折线图"} | Header1 | Header2 | Header3 | Header4 |
@@ -508,14 +775,16 @@ $$
 | Sample2 | 112 | 111 | 22 | 222 |
 | Sample3 | 333 | 142 | 311 | 11 |
 ```
-
+::
 **效果**
 | :line:{"title": "折线图"} | Header1 | Header2 | Header3 | Header4 |
 | ------ | ------ | ------ | ------ | ------ |
 | Sample1 | 11 | 11 | 4 | 33 |
 | Sample2 | 112 | 111 | 22 | 222 |
 | Sample3 | 333 | 142 | 311 | 11 |
+:::
 
+### 柱状图
 **示例（柱状图）**
 ```markdown
 | :bar:{"title": "柱状图"} | Header1 | Header2 | Header3 | Header4 |
@@ -532,6 +801,7 @@ $$
 | Sample2 | 112 | 111 | 22 | 222 |
 | Sample3 | 333 | 142 | 311 | 11 |
 
+### 热力图
 **示例（热力图）**
 ```markdown
 | :heatmap:{"title": "热力图"} | 周一 | 周二 | 周三 | 周四 | 周五 |
@@ -548,6 +818,7 @@ $$
 | 下午 | 15 | 25 | 35 | 45 | 55 |
 | 晚上 | 5 | 15 | 25 | 35 | 45 |
 
+### 饼图
 **示例（饼图）**
 ```markdown
 | :pie:{"title": "饼图"} | 数值 |
@@ -566,6 +837,7 @@ $$
 | 橙子 | 20 |
 | 葡萄 | 10 |
 
+### 雷达图
 **示例（雷达图）**
 ```markdown
 | :radar:{"title": "雷达图"} | 技能1 | 技能2 | 技能3 | 技能4 | 技能5 |
@@ -582,6 +854,7 @@ $$
 | 用户B | 75 | 90 | 88 | 85 | 78 |
 | 用户C | 85 | 78 | 90 | 88 | 85 |
 
+### 散点图
 **示例（散点图，多组数据）**
 
 按照约定的列名顺序来构建散点图表，自左至右分别为：**横坐标、纵坐标、大小、系列名**。大小和系列名可选。
@@ -664,6 +937,7 @@ $$
 | C5 | 38 | 42 | 17 | 组三 |
 | C6 | 42 | 48 | 19 | 组三 |
 
+### 桑基图
 **示例（桑基图）**
 
 按照约定的列名顺序来构建桑基图，自左至右分别为：**来源、目标、数值**
@@ -693,6 +967,7 @@ $$
 | 交通 | 货运 | 150 |
 | 交通 | 客运 | 100 |
 
+### 地图
 **示例（地图表格）**
 
 默认地图数据源：
@@ -744,6 +1019,115 @@ $$
 - 支持相对路径和绝对URL
 - 如果不指定数据源，将使用系统默认的地图数据
 - 也可以通过 Cherry 配置中的 `toolbars.config.mapTable.sourceUrl` 全局配置数据源
+
+### echarts直接渲染
+**前置条件**：启用`EChartsCodeBlockEngine`插件
+``` javascript
+// 引入官方库里的 Echarts 代码块插件
+Cherry.usePlugin(Cherry.plugins.EChartsCodeBlockEngine, {
+  size: {
+    width: '100%',
+    height: '600px',
+  },
+  enableJs: true, // 是否允许执行 JavaScript，默认为 false，**注意**：开启后有安全风险，请确保输出的代码是安全的
+});
+...
+const cherryObj = new Cherry(config);
+```
+
+**直接渲染echarts效果**
+```echarts
+{
+  title: {
+    text: '利用代码块直接渲染'
+  },
+  tooltip: {
+    trigger: 'axis',
+    axisPointer: {
+      type: 'cross',
+      label: {
+        backgroundColor: '#6a7985'
+      }
+    }
+  },
+  legend: {
+    data: ['Email', 'Union Ads', 'Video Ads', 'Direct', 'Search Engine']
+  },
+  toolbox: {
+    feature: {
+      saveAsImage: {}
+    }
+  },
+  xAxis: [
+    {
+      type: 'category',
+      boundaryGap: false,
+      data: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
+    }
+  ],
+  yAxis: [
+    {
+      type: 'value'
+    }
+  ],
+  series: [
+    {
+      name: 'Email',
+      type: 'line',
+      stack: 'Total',
+      areaStyle: {},
+      emphasis: {
+        focus: 'series'
+      },
+      data: [120, 132, 101, 134, 90, 230, 210]
+    },
+    {
+      name: 'Union Ads',
+      type: 'line',
+      stack: 'Total',
+      areaStyle: {},
+      emphasis: {
+        focus: 'series'
+      },
+      data: [220, 182, 191, 234, 290, 330, 310]
+    },
+    {
+      name: 'Video Ads',
+      type: 'line',
+      stack: 'Total',
+      areaStyle: {},
+      emphasis: {
+        focus: 'series'
+      },
+      data: [150, 232, 201, 154, 190, 330, 410]
+    },
+    {
+      name: 'Direct',
+      type: 'line',
+      stack: 'Total',
+      areaStyle: {},
+      emphasis: {
+        focus: 'series'
+      },
+      data: [320, 332, 301, 334, 390, 330, 320]
+    },
+    {
+      name: 'Search Engine',
+      type: 'line',
+      stack: 'Total',
+      label: {
+        show: true,
+        position: 'top'
+      },
+      areaStyle: {},
+      emphasis: {
+        focus: 'series'
+      },
+      data: [820, 932, 901, 934, 1290, 1330, 1320]
+    }
+  ]
+};
+```
 
 -----
 
@@ -1067,3 +1451,5 @@ title 饼图
 > CherryMarkdown利用virtual dom机制实现对预览区域需要变更的内容进行局部更新的功能，从而减少了浏览器Dom操作，提高了修改时预览内容更新的性能
 
 ![wysiwyg](assets/images/feature_vdom.gif)
+
+## 注释/说明
